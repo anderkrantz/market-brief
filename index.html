@@ -216,13 +216,13 @@
       </div>
     </div>
     <div class="header-meta">
-      <div><span class="dot"></span><span class="live">PRE-MARKET</span> — Friday, Dec 11, 2026</div>
-      <div>Data as of ~06:30 PT / 09:30 ET unless noted · prior session = Thu Dec 10</div>
+      <div><span class="dot"></span><span class="live">INTRADAY UPDATE</span> — Friday, Dec 11, 2026</div>
+      <div>Data as of ~10:00 PT / 13:00 ET unless noted · replaces this morning's pre-market edition</div>
     </div>
   </div>
   <div class="banner">
     <span class="tag">LEAD</span>
-    <span class="msg">Dow <b>−1,587 (−3.13%)</b>, S&amp;P <b>−2.91% to 7,046.57</b> — 9.9% off the Oct 6 record, one bad session from correction. In-line CPI couldn't offset the Fed's 2027 hike path plus an AI-financing scare (Nscale pauses a West Virginia AI campus pending funding). Overnight: Asia chip rout (KOSPI −5.4%), but <b>Brent −5% to ~$85</b> after the House voted to curb the Iran war and Netanyahu was ousted. Futures roughly flat.</span>
+    <span class="msg">Wall Street <b>halts the global sell-off</b>: S&amp;P <b>+0.8% to ~7,106</b>, Nasdaq <b>+1.3%</b>, VIX <b>−12% to ~23</b>, led by Broadcom (+9%) and Micron (+7%). Oil does the work: <b>WTI −5.6% to ~$77</b>, its lowest since August, after the House's 213–208 Iran war-powers vote and Netanyahu's ouster. The Fed pushes back: Goolsbee says inflation "may warrant more aggressiveness." <b>Federal funding lapses at midnight</b> with no Senate passage reported.</span>
   </div>
   <div class="ticker-wrap">
     <div class="ticker-track" id="tickerTrack"></div>
@@ -241,30 +241,30 @@
 </main>
 
 <div class="footer-note">
-  US Market Intelligence Brief · Desk edition for internal use · Synthesized from public reporting (AP via Yahoo Finance, Reuters via Euronext, BBC, Saxo Bank, TipRanks, Benzinga, Federal Reserve H.15, ICE BofA via FRED/Finexus, PitchBook via Benzinga, Fixed Income News, and other cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Snapshot times differ across sources; premarket figures are indicative.
+  US Market Intelligence Brief · Desk edition for internal use · Synthesized from public reporting (Yahoo Finance live blog and Zacks, The Motley Fool, 24/7 Wall St., AP via BNN Bloomberg, Reuters via AOL, TipRanks, TMGM/FXStreet, Eurasia Business News, SCMP/Reuters, Bloomberg Government, and earlier-cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Intraday figures are snapshots around 13:00 ET; sources differ by timestamp, and none is a close.
 </div>
 
 <script>
 // ---------- TICKER DATA ----------
 const tickerData = [
-  {lbl:"S&P 500", val:"7,046.57", chg:"−211.50 (−2.91%)", dir:"down"},
-  {lbl:"DOW", val:"49,148.59", chg:"−1,586.58 (−3.13%)", dir:"down"},
-  {lbl:"NASDAQ", val:"23,334.34", chg:"−729.04 (−3.03%)", dir:"down"},
-  {lbl:"RUSSELL 2000", val:"2,653.03", chg:"−2.99%", dir:"down"},
-  {lbl:"ES FUT (pre)", val:"~7,057", chg:"+0.1%", dir:"up"},
-  {lbl:"NQ FUT (pre)", val:"~26,057", chg:"+0.2%", dir:"up"},
-  {lbl:"VIX", val:"26.23", chg:"+26.5%", dir:"down"},
+  {lbl:"S&P 500", val:"7,105.55", chg:"+58.98 (+0.84%)", dir:"up"},
+  {lbl:"DOW", val:"49,335.76", chg:"+187.17 (+0.38%)", dir:"up"},
+  {lbl:"NASDAQ", val:"23,642.63", chg:"+308.29 (+1.32%)", dir:"up"},
+  {lbl:"RUSSELL 2000", val:"2,666.63", chg:"+0.51%", dir:"up"},
+  {lbl:"VIX", val:"~23.2", chg:"−11.6%", dir:"up"},
   {lbl:"FED FUNDS", val:"4.00–4.25%", chg:"+25bp Dec 9", dir:"down"},
-  {lbl:"UST 2Y", val:"~4.74%", chg:"−4bp o/n", dir:"up"},
-  {lbl:"UST 10Y", val:"~4.89%", chg:"−4bp o/n", dir:"up"},
-  {lbl:"UST 30Y", val:"5.31%", chg:"Dec 9 H.15", dir:"flat"},
-  {lbl:"BRENT", val:"~$85.4", chg:"−5.3%", dir:"up"},
-  {lbl:"WTI", val:"~$77.6", chg:"−5.2%", dir:"up"},
-  {lbl:"GOLD (Feb)", val:"~$3,751", chg:"flat after −2.4% Thu", dir:"flat"},
-  {lbl:"BITCOIN", val:"~$46,900", chg:"−2.7% 24h", dir:"down"},
-  {lbl:"KOSPI", val:"", chg:"−5.4%", dir:"down"},
+  {lbl:"UST 2Y", val:"~4.71%", chg:"−4bp", dir:"up"},
+  {lbl:"UST 10Y", val:"~4.88%", chg:"−4–5bp", dir:"up"},
+  {lbl:"UST 30Y", val:"~5.25%", chg:"−4bp", dir:"up"},
+  {lbl:"BRENT", val:"~$83–85", chg:"−5 to −6%", dir:"up"},
+  {lbl:"WTI", val:"~$77.3", chg:"−5.6%", dir:"up"},
+  {lbl:"GOLD", val:"~$3,730–3,745", chg:"flat to +1%", dir:"flat"},
+  {lbl:"BITCOIN", val:"~$46,900", chg:"−0.9%", dir:"down"},
+  {lbl:"AVGO", val:"", chg:"+9%", dir:"up"},
+  {lbl:"MU", val:"", chg:"+7%", dir:"up"},
+  {lbl:"META", val:"", chg:"+5.7%", dir:"up"},
+  {lbl:"XOM", val:"", chg:"~−5%", dir:"down"},
   {lbl:"ORCL 5Y CDS", val:"384.9bp", chg:"record Dec 4", dir:"down"},
-  {lbl:"HY OAS", val:"~360bp", chg:"+26bp 1M", dir:"down"},
 ];
 function renderTicker(){
   const track = document.getElementById('tickerTrack');
@@ -277,7 +277,7 @@ function renderTicker(){
   track.innerHTML = build() + build();
 }
 
-// ---------- TAB CONTENT ----------
+// ---------- TABS ----------
 const tabs = [
   {id:"overview", label:"Overview"},
   {id:"macro", label:"Macro / Economy"},
@@ -305,48 +305,48 @@ function renderNav(){
 // ---------- OVERVIEW ----------
 document.getElementById('tab-overview').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">S&amp;P 500</div><div class="k-val">7,046.57</div><div class="k-chg down">−2.91% · −9.9% from ATH</div></div>
-    <div class="kpi"><div class="k-lbl">Dow</div><div class="k-val">49,148.59</div><div class="k-chg down">−1,587 pts (−3.13%)</div></div>
-    <div class="kpi"><div class="k-lbl">Nasdaq Comp</div><div class="k-val">23,334.34</div><div class="k-chg down">−3.03% · YTD +0.4%</div></div>
-    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">26.23</div><div class="k-chg down">+26.5% · 9D 28.3</div></div>
-    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">~4.89%</div><div class="k-chg up">−4bp overnight</div></div>
-    <div class="kpi"><div class="k-lbl">Brent</div><div class="k-val">~$85.4</div><div class="k-chg up">−5.3% · lowest since Aug</div></div>
-    <div class="kpi"><div class="k-lbl">Nov CPI y/y</div><div class="k-val">3.7%</div><div class="k-chg flat">core 2.9% · in line</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P 500</div><div class="k-val">7,105.55</div><div class="k-chg up">+0.84% · ~9.1% off ATH</div></div>
+    <div class="kpi"><div class="k-lbl">Dow</div><div class="k-val">49,335.76</div><div class="k-chg up">+187 pts (+0.38%)</div></div>
+    <div class="kpi"><div class="k-lbl">Nasdaq Comp</div><div class="k-val">23,642.63</div><div class="k-chg up">+1.32%</div></div>
+    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">~23.2</div><div class="k-chg up">−11.6% from 26.23</div></div>
+    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">~4.88%</div><div class="k-chg up">−4–5bp</div></div>
+    <div class="kpi"><div class="k-lbl">WTI</div><div class="k-val">~$77.3</div><div class="k-chg up">−5.6% · lowest since Aug</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P week</div><div class="k-val">~−3%</div><div class="k-chg down">on pace for weekly loss</div></div>
   </div>
 
   <div class="card">
-    <h2><span class="ic"></span>The Morning in One Paragraph</h2>
-    <p>Thursday was the market's verdict on Wednesday's hike. With the policy rate at 4.00%–4.25%, two more hikes signalled for 2027 and roughly 80% odds priced for another move in January, an in-line November CPI (−0.1% m/m, 3.7% y/y; core +0.2% / 2.9%) gave no relief. What turned a hawkish digest into a 3% liquidation was <b>AI financing</b>: Nscale began a "managed ramp-down" of its West Virginia Monarch Compute Campus pending project financing, reported to put a ~$45B Anthropic-linked commitment in question. Coming on top of Oracle's record CDS and Nvidia's delayed 10-Q, investors read it as the AI capex cycle hitting a funding constraint, not a demand problem. Tech fell 4.15%, the semis ETF 5.1%, Nvidia 5.5%, and nearly 95% of S&amp;P members declined. The selling spread to Asia overnight: KOSPI −5.4%, Taiwan −4.7%, Nikkei −3.8%, SK Hynix −8.1%.</p>
-    <p>The offset this morning is <b>geopolitics and oil</b>. The House narrowly passed a resolution to halt the Iran war unless Congress authorizes hostilities, and Gadi Eisenkot ousted Netanyahu with a fragile minority government that may step back from calls to renew strikes on Iran. Brent fell as much as 6%, to below $85 at one point, its lowest since August, though still well above the ~$72 pre-war level. US futures are flat to slightly higher. Also live today: <b>federal funding expires at midnight</b>. The Senate is working on a House-passed stopgap to March 19, and the vote could slip to Saturday.</p>
+    <h2><span class="ic"></span>The Session in One Paragraph</h2>
+    <p>The correction line held. The S&amp;P 500 ended Thursday 9.9% below its Oct 6 record, and a further ~0.15% drop would have made it an official 10% correction. Instead it is <b>up ~0.8% at midday</b>, the Nasdaq is up ~1.3%, and the VIX has fallen back to ~23. AI hardware leads the rebound: <b>Broadcom +9%</b> as its beat-and-raise finally gets credit, <b>Micron +7%</b> after it shipped an AI automotive chip, and <b>Meta +5.7%</b>. Nvidia is the exception. It swung between small gains and losses, and the Yahoo Finance live blog says it fell below its Nov 20 low at one point, its lowest level since May 2025 and nearly half its Oct 6 peak, as the delayed 10-Q overhang persists. This bounce is selective: the market is buying diversified AI suppliers and still avoiding leveraged AI builders.</p>
+    <p><b>Oil is today's macro story.</b> WTI is down ~5.6% to ~$77 and Brent is around $83–85 after the House voted 213–208 to end US military involvement in Iran unless Congress authorizes it, and Gadi Eisenkot replaced Netanyahu. Airlines are up 8–15% and Exxon/Chevron are down ~5%. The Fed is not offering a put. <b>Goolsbee</b> called services inflation "borderline disturbing," and <b>Barkin</b> said he's "not a day-to-day financial-conditions guy." Waller (2:00 p.m. ET) and Cook (2:15 p.m. ET) had not been reported at publication. The final risk today is <b>federal funding expiring at midnight</b>: the House passed a CR to March 19, 344–74, and no Senate passage had been reported.</p>
   </div>
 
   <div class="bridge">
     <h2>📍 Narrative Bridge — How We Got Here</h2>
     <div class="bline">
       <div class="bitem hot"><div class="bdate">FEB 28, 2026</div><div class="btxt">US–Iran war begins; Hormuz tanker strikes establish a persistent oil risk premium (Brent ~$72 pre-war).</div></div>
-      <div class="bitem"><div class="bdate">SEP 2026</div><div class="btxt">First 2026 hike under Chair <b>Kevin Warsh</b>; AI-capex "validation" earnings era intensifies.</div></div>
       <div class="bitem"><div class="bdate">OCT 6, 2026</div><div class="btxt">S&amp;P 500 sets its record close at <b>7,818.93</b>.</div></div>
-      <div class="bitem"><div class="bdate">NOV 20 – DEC 4</div><div class="btxt">AI credit stress builds: CDX IG to an 8-month high; Oracle 5Y CDS reaches a record <b>384.87bp</b> (Dec 4); ORCL 2031s yield 8.47%.</div></div>
-      <div class="bitem hot"><div class="bdate">DEC 7–9</div><div class="btxt">Nvidia delays its 10-Q (risk factors cite SEC/DOJ investigations). Fed hikes to <b>4.00–4.25%</b>; dots show more 2027 hikes; Warsh disavows a "Fed put."</div></div>
-      <div class="bitem hot"><div class="bdate">DEC 10 (THU)</div><div class="btxt">CPI in line, but the Nscale financing pause triggers an AI-funding liquidation: <b>Dow −1,587, S&amp;P −2.91%, VIX 26</b>. Dow's worst day since Nov 5.</div></div>
-      <div class="bitem"><div class="bdate">TODAY — DEC 11 (FRI)</div><div class="btxt">Asia chip rout; Brent −5% on House Iran vote + Netanyahu ouster; government funding deadline at midnight; Goolsbee, Barkin, Waller, Cook speak.</div></div>
-      <div class="bitem"><div class="bdate">NEXT WEEK</div><div class="btxt"><b>Oracle earnings Mon Dec 14 (after close)</b> · Anthropic lockup expiry Dec 15 · Retail sales Dec 16 · Micron Dec 17 · Quad witching Dec 18.</div></div>
+      <div class="bitem"><div class="bdate">NOV 20 – DEC 4</div><div class="btxt">AI credit stress builds: Oracle 5Y CDS reaches a record <b>384.87bp</b> (Dec 4); ORCL 2031s yield 8.47%.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 7–9</div><div class="btxt">Nvidia delays its 10-Q (material weakness; SEC/DOJ inquiries). Fed hikes to <b>4.00–4.25%</b>, with two to three more 2027 hikes in projections; Warsh disavows a "Fed put."</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 10 (THU)</div><div class="btxt">In-line CPI (3.7% y/y) + Nscale's financing pause on its West Virginia campus (built to supply Anthropic): <b>Dow −1,587, S&amp;P −2.91% to 7,046.57, VIX 26</b>. About 95% of S&amp;P members fell.</div></div>
+      <div class="bitem"><div class="bdate">DEC 11 (FRI) PRE-MARKET</div><div class="btxt">Asia chip rout (KOSPI −4.5% to −5.4%, SK Hynix −8%); Europe −1% to −1.4%; US futures flat.</div></div>
+      <div class="bitem"><div class="bdate">DEC 11 (FRI) INTRADAY — THIS UPDATE</div><div class="btxt">The US <b>halts the global sell-off</b>: S&amp;P +0.8%, Nasdaq +1.3%; WTI −5.6% on the House Iran vote and new Israeli PM. Goolsbee and Barkin stay hawkish. Funding deadline at midnight.</div></div>
+      <div class="bitem"><div class="bdate">NEXT WEEK</div><div class="btxt"><b>Oracle earnings Mon Dec 14 (after close)</b> · Cook hearing Dec 14 · Anthropic lockup expiry Dec 15 · Retail sales Dec 16 · Micron Dec 17 · Quad witching Dec 18.</div></div>
     </div>
   </div>
 
   <div class="pullquote">
-    <p>"We continue to see credit undergoing a regime shift, with a bias to sell rallies."</p>
-    <cite>— Jeff Eason, Citadel Securities (via Bloomberg / Fixed Income News, Dec 9–10), forecasting IG spreads widening to 120bp in 2027</cite>
+    <p>"I think it may warrant more aggressiveness as we go forward… How steep should this path be? It is inflation that's going to determine that."</p>
+    <cite>— Austan Goolsbee, Chicago Fed President and 2027 FOMC voter, Dec 11 (Reuters via AOL)</cite>
   </div>
 
   <div class="card">
     <h2><span class="ic"></span>Five Defining Themes</h2>
     <ul class="themes">
-      <li><b>AI capex hits a financing wall</b><span>Nscale's pause, ERCOT delaying 18 AI projects (~11 GW), and Broadcom limiting new cloud-provider work to demand from its five core chip customers all point to funding and power, not chip demand, as the binding constraint.</span></li>
-      <li><b>A Fed with no put</b><span>Hiking into a 10% equity drawdown with ~80% odds of a January move priced. Warsh's no-guidance regime puts more weight on each speaker. Waller and Cook speak this afternoon.</span></li>
-      <li><b>Oracle as systemic test</b><span>Record CDS, 8%+ bond yields, ~$125–135B debt plus $288B of leases, and talk of a bond-to-equity swap. Monday's print is the week's macro event.</span></li>
-      <li><b>Geopolitical premium starts to unwind</b><span>The House war-powers vote and a new Israeli PM bring the first credible de-escalation signals in months. Brent at its lowest since August is disinflationary at the margin.</span></li>
-      <li><b>Cross-asset de-grossing</b><span>Gold −2.4% and bitcoin −5.9% Thursday alongside equities, with the dollar at its highest in about 21 months. This is liquidity-driven selling, not a rotation.</span></li>
+      <li><b>Dispersion inside AI</b><span>Broadcom +9% and Micron +7% while Nvidia makes new lows and neoclouds stay under pressure. The market is separating demand-backed suppliers from balance-sheet-funded builders and from names with governance overhangs.</span></li>
+      <li><b>A Fed with no put, confirmed in real time</b><span>One day after a 3% drawdown, two 2027 voters leaned hawkish: Goolsbee open to "more aggressiveness," Barkin dismissing day-to-day financial conditions. January hike odds (~80%) shouldn't fade.</span></li>
+      <li><b>The war premium unwinds</b><span>The House war-powers vote and a new Israeli PM bring WTI to its lowest since August. This is disinflationary for headline CPI and supportive for airlines, but energy equities and HY energy credit lose their support.</span></li>
+      <li><b>Oracle is the systemic test</b><span>Record CDS, 8%+ bond yields and heavy lease commitments. Monday's print decides whether this week's AI-financing scare is contained or spreads.</span></li>
+      <li><b>Washington tail risks</b><span>Funding lapses at midnight with the House CR still pending in the Senate, and Cook's Dec 14 removal hearing raises Fed-independence questions.</span></li>
     </ul>
   </div>
 `;
@@ -354,38 +354,37 @@ document.getElementById('tab-overview').innerHTML = `
 // ---------- MACRO ----------
 document.getElementById('tab-macro').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">CPI m/m (Nov)</div><div class="k-val">−0.1%</div><div class="k-chg flat">in line</div></div>
-    <div class="kpi"><div class="k-lbl">CPI y/y</div><div class="k-val">3.7%</div><div class="k-chg flat">in line</div></div>
+    <div class="kpi"><div class="k-lbl">CPI y/y (Nov)</div><div class="k-val">3.7%</div><div class="k-chg flat">in line</div></div>
+    <div class="kpi"><div class="k-lbl">CPI m/m</div><div class="k-val">−0.1%</div><div class="k-chg flat">energy-driven</div></div>
     <div class="kpi"><div class="k-lbl">Core CPI y/y</div><div class="k-val">2.9%</div><div class="k-chg flat">+0.2% m/m</div></div>
-    <div class="kpi"><div class="k-lbl">Shelter y/y</div><div class="k-val">3.7%</div><div class="k-chg down">+0.4% m/m</div></div>
+    <div class="kpi"><div class="k-lbl">House CR vote</div><div class="k-val">344–74</div><div class="k-chg flat">funds to Mar 19</div></div>
+    <div class="kpi"><div class="k-lbl">Iran war-powers</div><div class="k-val">213–208</div><div class="k-chg up">House passed</div></div>
     <div class="kpi"><div class="k-lbl">FY27 deficit (2 mo)</div><div class="k-val">$587B</div><div class="k-chg down">+28% y/y</div></div>
-    <div class="kpi"><div class="k-lbl">AAA gasoline</div><div class="k-val">$3.46</div><div class="k-chg up">vs $3.98 a month ago</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>November CPI — Energy Masks Services</h2>
+      <h2><span class="ic"></span>Shutdown Watch — Midnight Tonight</h2>
       <ul>
-        <li>Headline −0.1% m/m, entirely energy: energy −4.6%, gasoline −8.6%.</li>
-        <li>Core +0.2% m/m / 2.9% y/y. Shelter +0.4% m/m remains the sticky component; food +0.5%.</li>
-        <li>Airfares +29.7% y/y, a direct pass-through of the war's jet-fuel shock. Used cars −1.6%; household furnishings +0.7% (tariffs).</li>
-        <li>Read: nothing here argues against the Fed's 2027 hike path. With headline at 3.7% the Fed has no cover to pause.</li>
+        <li>On Dec 9 the House passed a clean stopgap, 344–74, funding the government through <b>March 19</b> (Reuters via SCMP).</li>
+        <li>The Senate failed to advance its own broader package, which included agriculture, defence and other policy. Democrats pushed to limit Iran war funding. Earlier in the week, leaders postponed a test vote on a vehicle bill (Bloomberg Government).</li>
+        <li>As of ~17:00 UTC, the latest reporting we found still had funding running out at midnight, with no Senate passage. A weekend vote is possible.</li>
+        <li>Market read: a short lapse is usually a non-event for risk, but it would delay data releases (retail sales Dec 16) at a moment when a data-dependent Fed without guidance needs them most.</li>
       </ul>
     </div>
     <div class="card">
-      <h2><span class="ic"></span>Fiscal &amp; Policy Calendar</h2>
+      <h2><span class="ic"></span>Price Pressure Pipeline (Barkin)</h2>
       <ul>
-        <li><b>Government funding expires at end of day today.</b> The Senate is taking up a House-passed CR to March 19; the final vote could slip to Saturday without unanimous consent.</li>
-        <li>Treasury: $587B deficit for the first two months of FY2027 (+28% y/y). This keeps long-end supply in focus.</li>
-        <li>Basel III endgame finalized by US regulators. Reported to free ~$60B of capital at the largest banks, effective 2028.</li>
-        <li>October trade deficit widened 15% to $120.3B.</li>
-        <li>No major US data today (Baker Hughes rig count 1 p.m. ET). Retail sales Tue Dec 16.</li>
+        <li>"I suspect in the first quarter you're going to see a significant amount of effort on price increases." Firms are "determined to try to pass those costs."</li>
+        <li>Pressure points he listed: gas/diesel, trucking and ocean freight, construction materials, <b>chips</b>, steel, aluminum, health insurance.</li>
+        <li>He describes the labor market as "still strong" without broad overheating, and his inflation-expectations read is stable.</li>
+        <li>Read: Q1 2027 CPI is set up hot even if oil keeps falling. Today's energy relief may not reach core.</li>
       </ul>
     </div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Energy &amp; Geopolitics</h2>
-    <p><b>House war-powers vote:</b> the House narrowly backed a resolution that would stop the Iran war unless Congress authorizes hostilities. <b>Israel:</b> Gadi Eisenkot ousted Benjamin Netanyahu as PM with a fragile minority government. Reuters notes he may step back from his predecessor's frequent calls to renew strikes on Iran.</p>
-    <p><b>Oil:</b> Brent ~$85.4 (−5.3%) and WTI ~$77.6 (−5.2%) premarket. Brent briefly fell below $85, its lowest since August, and both contracts are on track for weekly losses. The IEA says Hormuz disruptions will keep 2027 demand "well below" 2025. Watch the second-order effects: lower crude helps headline CPI and airline costs, but it removes a support from energy credit, which has been the best-performing part of HY this year.</p>
+    <p><b>Iran:</b> the House voted 213–208 to end US military involvement in the Iran conflict unless Congress authorizes force. Whether the Senate acts, and whether the measure would survive a veto, is unclear. Markets are treating it as a signal of political fatigue with the war. <b>Israel:</b> Gadi Eisenkot's new minority government replaces Netanyahu, and reports say Trump welcomed the new premier.</p>
+    <p><b>Oil:</b> Brent fell from Thursday's $90.18 settlement to ~$83–85. WTI fell from $81.91 to ~$77, a 5–7% intraday drop and its lowest since August. Both are on track for weekly losses. Brent is still ~$11–13 above its ~$72 pre-war level. <b>Second-order effects:</b> airlines are up 8–15% (DAL +8%, UAL +11%, AAL +10%, ALK +12%) and Exxon/Chevron are down ~5%. Headline CPI gets help in December/January, but Barkin's Q1 price-pass-through warning limits how much of that reaches core.</p>
   </div>
 `;
 
@@ -393,93 +392,94 @@ document.getElementById('tab-macro').innerHTML = `
 document.getElementById('tab-rates').innerHTML = `
   <div class="kpi-strip">
     <div class="kpi"><div class="k-lbl">Fed Funds</div><div class="k-val">4.00–4.25%</div><div class="k-chg down">+25bp Dec 9</div></div>
-    <div class="kpi"><div class="k-lbl">Eff. FF (pre-hike)</div><div class="k-val">3.89%</div><div class="k-chg flat">H.15</div></div>
-    <div class="kpi"><div class="k-lbl">2Y</div><div class="k-val">~4.74%</div><div class="k-chg up">vs 4.78% (o/n)</div></div>
-    <div class="kpi"><div class="k-lbl">10Y</div><div class="k-val">~4.89%</div><div class="k-chg up">Thu close 4.93%</div></div>
-    <div class="kpi"><div class="k-lbl">30Y</div><div class="k-val">5.31%</div><div class="k-chg flat">Dec 9 H.15</div></div>
-    <div class="kpi"><div class="k-lbl">2s10s</div><div class="k-val">~+15bp</div><div class="k-chg flat">derived</div></div>
-    <div class="kpi"><div class="k-lbl">Prime</div><div class="k-val">7.25%</div><div class="k-chg down">banks raised</div></div>
+    <div class="kpi"><div class="k-lbl">2Y</div><div class="k-val">~4.71%</div><div class="k-chg up">−4bp</div></div>
+    <div class="kpi"><div class="k-lbl">10Y</div><div class="k-val">~4.88%</div><div class="k-chg up">−4–5bp</div></div>
+    <div class="kpi"><div class="k-lbl">30Y</div><div class="k-val">~5.25%</div><div class="k-chg up">−4bp</div></div>
+    <div class="kpi"><div class="k-lbl">2s10s</div><div class="k-val">~+17bp</div><div class="k-chg flat">derived</div></div>
+    <div class="kpi"><div class="k-lbl">Jan hike odds</div><div class="k-val">~80%</div><div class="k-chg down">pre-speakers</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Fed — Post-Hike Positioning</h2>
-      <ul>
-        <li>Dec 9: +25bp to 4.00–4.25%, the second 2026 hike. Projections signal at least two more hikes in 2027. One report says 8 of 18 officials wanted an additional 25bp; treat that as unconfirmed.</li>
-        <li>Futures price roughly 80% odds of another hike in January.</li>
-        <li>Warsh's regime gives no forward guidance and lets dissent show. That turns today's speakers into price-setters: <b>Goolsbee &amp; Barkin (~9:40 a.m. ET, both 2027 voters), Waller (~2:00 p.m. ET), Cook (~2:15 p.m. ET)</b>.</li>
-        <li>Key question: does anyone acknowledge financial conditions after a ~10% equity drawdown? Any hint of patience would be read as a soft put.</li>
-      </ul>
+      <h2><span class="ic"></span>Fed Speakers Today</h2>
+      <table>
+        <tr><th>Speaker</th><th>Time (ET)</th><th>Read</th></tr>
+        <tr><td class="name">Goolsbee (CHI, '27 voter)</td><td>9:40</td><td class="down">Hawkish: services inflation "borderline disturbing"; "may warrant more aggressiveness"; Fed may be falling behind.</td></tr>
+        <tr><td class="name">Barkin (RICH, '27 voter)</td><td>9:40</td><td class="down">Hawkish-steady: next move "a judgment call"; "slow-and-steady"; "not a day-to-day financial-conditions guy."</td></tr>
+        <tr><td class="name">Waller (Gov.)</td><td>14:00</td><td>Atlantic Council, Miami: Fed in 2027, digital finance. Not reported at publication.</td></tr>
+        <tr><td class="name">Cook (Gov.)</td><td>14:15</td><td>Not reported at publication. Removal hearing at the White House panel Dec 14.</td></tr>
+      </table>
+      <p style="margin-top:8px;font-size:11.5px">Goolsbee also pushed back on crediting the economy's resilience to AI or treating AI as "too big to fail." Both he and Barkin vote from the Jan 26–27 meeting. Sources: Reuters via AOL; TMGM/FXStreet; TipRanks schedule.</p>
     </div>
     <div class="card">
       <h2><span class="ic"></span>Treasury Curve</h2>
       <table>
-        <tr><th>Tenor</th><th>Dec 8</th><th>Dec 9</th><th>Latest</th></tr>
-        <tr><td class="name">3M</td><td>4.37</td><td>4.38</td><td>—</td></tr>
-        <tr><td class="name">2Y</td><td>4.83</td><td>4.78</td><td class="up">~4.74 (o/n)</td></tr>
-        <tr><td class="name">10Y</td><td>5.01</td><td>4.92</td><td class="up">~4.89 (o/n)</td></tr>
-        <tr><td class="name">30Y</td><td>5.38</td><td>5.31</td><td>—</td></tr>
+        <tr><th>Tenor</th><th>Dec 8</th><th>Dec 9</th><th>Today (intraday)</th></tr>
+        <tr><td class="name">2Y</td><td>4.83</td><td>4.78</td><td class="up">~4.71</td></tr>
+        <tr><td class="name">10Y</td><td>5.01</td><td>4.92</td><td class="up">~4.87–4.89</td></tr>
+        <tr><td class="name">30Y</td><td>5.38</td><td>5.31</td><td class="up">~5.25</td></tr>
         <tr><td class="name">10Y TIPS</td><td>2.88</td><td>2.81</td><td>—</td></tr>
       </table>
-      <p style="margin-top:10px;font-size:11.5px">Dec 8–9: Fed H.15 official closes. Latest: Saxo overnight snapshot (05:00 CET) and AP/Yahoo Thursday close of 4.929% for the 10Y. Today's "curve inversion" headlines refer to the <b>VIX term structure</b> (VIX3M/VIX 0.99), not Treasuries.</p>
+      <p style="margin-top:10px;font-size:11.5px">Dec 8–9: Fed H.15 closes. Today: Eurasia Business News late-morning snapshot (2Y/10Y/30Y each −4bp) and the Yahoo ^TNX widget (4.875–4.889%). Sources differ by a few bp depending on time.</p>
     </div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Rates Read-Through</h2>
-    <p>The long end rallied modestly into the equity selloff. The 10Y held below 5% after testing it early in the week, a classic flight to quality even with the Fed hawkish. But at ~+15bp, 2s10s still leaves the curve flatter than at any point this cycle. The front end is anchored by a hiking Fed, and the long end is capped only by risk-off demand, which fades if equities stabilize. Supply and the deficit trajectory ($587B in two months) keep the term premium bid. Desk bias: the 10Y range of 4.85–5.05% holds until Oracle and the January FOMC odds clear.</p>
+    <p>Bonds and stocks are rallying together, and that is mostly <b>oil</b>: a 5–6% crude drop lowers breakevens and the inflation premium across the curve. The hawkish Fed speakers did not reverse the move. The 2Y is lower even as Goolsbee talks about "more aggressiveness," which suggests the market views today's comments as consistent with existing pricing rather than an escalation. The 10Y has now fallen ~13bp from its Dec 8 test of 5%. Desk bias is unchanged: a <b>4.85–5.05%</b> 10Y range. A break below needs Oracle to clear and oil to stay under $80. Waller at 2 p.m. is the main intraday risk to that view.</p>
   </div>
 `;
 
 // ---------- EQUITIES ----------
 document.getElementById('tab-equities').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">Russell 2000</div><div class="k-val">2,653.03</div><div class="k-chg down">−2.99% · wk −4.3%</div></div>
-    <div class="kpi"><div class="k-lbl">S&amp;P week</div><div class="k-val">−3.4%</div><div class="k-chg down">YTD +2.9%</div></div>
-    <div class="kpi"><div class="k-lbl">Tech sector</div><div class="k-val">−4.15%</div><div class="k-chg down">worst sector</div></div>
-    <div class="kpi"><div class="k-lbl">Semis ETF</div><div class="k-val">−5.11%</div><div class="k-chg down">Thu</div></div>
-    <div class="kpi"><div class="k-lbl">Breadth</div><div class="k-val">~95%</div><div class="k-chg down">of S&amp;P fell</div></div>
+    <div class="kpi"><div class="k-lbl">Russell 2000</div><div class="k-val">2,666.63</div><div class="k-chg up">+0.51%</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P week</div><div class="k-val">~−3%</div><div class="k-chg down">still a weekly loss</div></div>
+    <div class="kpi"><div class="k-lbl">Broadcom</div><div class="k-val">+9%</div><div class="k-chg up">post-earnings re-rate</div></div>
+    <div class="kpi"><div class="k-lbl">Micron</div><div class="k-val">+7%</div><div class="k-chg up">AI auto chip</div></div>
+    <div class="kpi"><div class="k-lbl">Big banks</div><div class="k-val">8 of 10</div><div class="k-chg down">in bear markets</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Thursday Movers (Dec 10)</h2>
+      <h2><span class="ic"></span>Today's Movers (Dec 11, intraday)</h2>
       <table>
         <tr><th>Name</th><th>Move</th><th>Driver</th></tr>
-        <tr><td class="name">Nebius (NBIS)</td><td class="down">~−10%</td><td>AI-infra financing fears</td></tr>
-        <tr><td class="name">CoreWeave (CRWV)</td><td class="down">&gt;−6%</td><td>Neocloud funding read-through</td></tr>
-        <tr><td class="name">Nvidia (NVDA)</td><td class="down">−5.46%</td><td>Chip rout; 10-Q overhang</td></tr>
-        <tr><td class="name">Alphabet (GOOGL)</td><td class="down">−3.74%</td><td>Mega-cap de-grossing</td></tr>
-        <tr><td class="name">Microsoft (MSFT)</td><td class="down">−3.56%</td><td>Hyperscaler capex fears</td></tr>
-        <tr><td class="name">Apple (AAPL)</td><td class="down">−3.08%</td><td>&gt;$100B mkt cap lost</td></tr>
-        <tr><td class="name">JPMorgan (JPM)</td><td class="down">−3.04%</td><td>Banks in bear-market territory</td></tr>
-        <tr><td class="name">Amazon (AMZN)</td><td class="down">−2.97%</td><td>Risk-off</td></tr>
-        <tr><td class="name">Broadcom (AVGO)</td><td class="up">+~2%</td><td>Beat and raise; lone AI winner</td></tr>
-        <tr><td class="name">Skydance</td><td class="up">~+8%</td><td>Lightstorm partnership</td></tr>
+        <tr><td class="name">Broadcom (AVGO)</td><td class="up">+9%</td><td>Strong AI chip results; higher forecast</td></tr>
+        <tr><td class="name">Micron (MU)</td><td class="up">+7%</td><td>Shipped chip for AI-powered autos</td></tr>
+        <tr><td class="name">Meta (META)</td><td class="up">+5.7%</td><td>Institutional endorsements of AI products</td></tr>
+        <tr><td class="name">Airlines</td><td class="up">+8% to +15%</td><td>Oil −5–6%; UAL +11%, ALK +12%, JBLU/ULCC &gt;+15%</td></tr>
+        <tr><td class="name">Nvidia (NVDA)</td><td>mixed</td><td>~+2% at midday; touched lowest since May 2025 at one point (10-Q/governance overhang)</td></tr>
+        <tr><td class="name">Exxon / Chevron</td><td class="down">~−5%</td><td>Crude slide</td></tr>
+        <tr><td class="name">Planet Labs (PL)</td><td class="down">−5%</td><td>Weak Q4 guide (−12% premarket)</td></tr>
+        <tr><td class="name">GameStop (GME)</td><td class="down">−11% to −15%</td><td>Filing to sell up to 600M new shares</td></tr>
+        <tr><td class="name">Costco (COST)</td><td>~flat</td><td>Beat; comps ex-gas/FX +7.7%</td></tr>
       </table>
-      <p style="margin-top:8px;font-size:11.5px">Caterpillar's move is reported inconsistently (−3.6% to −7.8% across sources), so it is omitted. Anthropic (ANT) −1.9% to $116.20 ahead of its Dec 15 lockup expiry (~303M shares, ~21% of float).</p>
+      <p style="margin-top:8px;font-size:11.5px">Intraday moves differ across sources (Motley Fool 11:34 ET, 24/7 Wall St ~11:00 ET, Yahoo live blog). Nvidia's direction in particular varied through the morning.</p>
     </div>
     <div class="card">
-      <h2><span class="ic"></span>Premarket Today (Dec 11)</h2>
+      <h2><span class="ic"></span>Thursday Recap (Dec 10 close)</h2>
       <table>
-        <tr><th>Name</th><th>Move</th><th>Driver</th></tr>
-        <tr><td class="name">Planet Labs (PL)</td><td class="down">~−12%</td><td>Q4 guide $113–118M vs $123.3M est.</td></tr>
-        <tr><td class="name">RH</td><td class="down">~−10%</td><td>FY growth guide cut to 2.7–3.2%</td></tr>
-        <tr><td class="name">Nvidia (NVDA)</td><td class="up">~+1%</td><td>Bounce after −5.5%</td></tr>
-        <tr><td class="name">Costco (COST)</td><td>flat</td><td>Beat: EPS $5.66 vs $4.95; comps +11.0%</td></tr>
-        <tr><td class="name">Airbnb (ABNB)</td><td>—</td><td>JPM upgrade to Overweight</td></tr>
-        <tr><td class="name">Carrier (CARR)</td><td>—</td><td>BofA cut to Underperform, PT $50 (from $88)</td></tr>
+        <tr><th>Name</th><th>Move</th></tr>
+        <tr><td class="name">S&amp;P 500</td><td class="down">−2.91% to 7,046.57</td></tr>
+        <tr><td class="name">Dow</td><td class="down">−1,586.58 to 49,148.59</td></tr>
+        <tr><td class="name">Nasdaq</td><td class="down">−3.03% to 23,334.34</td></tr>
+        <tr><td class="name">Caterpillar</td><td class="down">−7.8% (Zacks)</td></tr>
+        <tr><td class="name">CoreWeave</td><td class="down">−6.4%</td></tr>
+        <tr><td class="name">Nvidia</td><td class="down">−5.5%</td></tr>
+        <tr><td class="name">Ciena</td><td class="down">−11.6%</td></tr>
       </table>
-      <h3>Global</h3>
+      <h3>Global (Friday)</h3>
       <div class="twocol-tags">
-        <span class="tagchip">KOSPI −5.4%</span><span class="tagchip">Taiwan −4.7%</span><span class="tagchip">Nikkei −3.76%</span><span class="tagchip">Hang Seng −0.9%</span><span class="tagchip">SK Hynix −8.1%</span><span class="tagchip">Samsung −5.9%</span><span class="tagchip">STOXX 600 −1.3%</span><span class="tagchip">DAX −1.8%</span><span class="tagchip">FTSE −1.1%</span>
+        <span class="tagchip">KOSPI −4.5% to −5.4%</span><span class="tagchip">SK Hynix −8%</span><span class="tagchip">Samsung −5.6%</span><span class="tagchip">Nikkei −3.2% to −3.8%</span><span class="tagchip">Hang Seng ~−1%</span><span class="tagchip">DAX −1.4%</span><span class="tagchip">CAC −1.0%</span><span class="tagchip">FTSE −0.9%</span>
       </div>
     </div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Equity Read-Through</h2>
     <ul>
-      <li><b>Correction watch:</b> the S&amp;P is 9.9% below its Oct 6 record (7,818.93). A close below ~7,037 makes it an official 10% correction. Nasdaq is now up only 0.4% YTD.</li>
-      <li><b>Dispersion inside AI:</b> Broadcom rose while neoclouds fell 6–10%. The market is separating chip suppliers with diversified hyperscaler demand from leveraged AI-infrastructure builders that need external funding.</li>
-      <li><b>Banks in a bear market</b> despite Basel III capital relief. Credit-cycle worries (private credit, AI-linked lending) outweigh the capital give-back.</li>
-      <li>Quad witching on Dec 18 and a VIX curve near inversion leave dealer gamma short-skewed into next week. Expect large swings in both directions.</li>
+      <li><b>Correction avoided, for now.</b> The S&amp;P is ~9.1% below its 7,818.93 record, back above the ~7,037 correction line. A close here would still leave a ~3% weekly loss.</li>
+      <li><b>Leadership is narrow and specific.</b> AVGO, MU and META lead, while NVDA lags because of its governance and 10-Q issues. Breadth is far better than Thursday but still uneven; small caps (+0.5%) are lagging the Nasdaq.</li>
+      <li><b>Oil rotation:</b> long airlines and transports, short energy. This trade depends on the Iran de-escalation holding and is exposed to any Hormuz headline.</li>
+      <li><b>Financials remain the weak spot:</b> eight of the ten largest US banks are in bear markets (GS −31%, BAC −30%, MS −30%, COF −35% from highs), reflecting private-credit and AI-lending exposure.</li>
+      <li>Quad witching Dec 18 plus Oracle on Monday: expect large moves in both directions. Friday's VIX drop of ~3 points mostly reverses Thursday's spike rather than signaling a shift in regime.</li>
     </ul>
   </div>
 `;
@@ -487,37 +487,34 @@ document.getElementById('tab-equities').innerHTML = `
 // ---------- PRIVATE MARKETS ----------
 document.getElementById('tab-private').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">PC defaults ↑ by 1Q27</div><div class="k-val">78%</div><div class="k-chg down">of PitchBook LCD survey</div></div>
-    <div class="kpi"><div class="k-lbl">PC maturities ≤2.5y</div><div class="k-val">~$117B</div><div class="k-chg down">~21% software</div></div>
-    <div class="kpi"><div class="k-lbl">Melrose bid</div><div class="k-val">£8.8B</div><div class="k-chg up">Advent / Bain</div></div>
-    <div class="kpi"><div class="k-lbl">Pantheon secondaries</div><div class="k-val">$10.1B</div><div class="k-chg up">vs $5.3B prior fund</div></div>
+    <div class="kpi"><div class="k-lbl">Nscale/Anthropic deal</div><div class="k-val">up to $45B</div><div class="k-chg down">WV campus paused</div></div>
+    <div class="kpi"><div class="k-lbl">ERCOT AI delays</div><div class="k-val">18 projects</div><div class="k-chg down">~11 GW</div></div>
+    <div class="kpi"><div class="k-lbl">Hyperscaler spreads</div><div class="k-val">~165bp</div><div class="k-chg down">from ~100bp in Jan</div></div>
+    <div class="kpi"><div class="k-lbl">PC defaults ↑ by 1Q27</div><div class="k-val">78%</div><div class="k-chg down">PitchBook LCD survey</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Private Credit — Stress vs. Distribution</h2>
+      <h2><span class="ic"></span>AI Infrastructure Financing</h2>
       <ul>
-        <li><b>Defaults:</b> PitchBook's 2027 outlook: 78% of LCD survey respondents expect private-credit defaults to rise by 1Q27. BDC non-accruals hit records in 2026; Houlihan Lokey says default rates doubled in Q3, led by smaller borrowers.</li>
-        <li>Davidson Kempner's Suzanne Gibbons: "early innings of a multiyear capital structure reset." PGIM's Matt Harvey calls it "normalization."</li>
-        <li><b>Distribution:</b> Bloomberg reports private credit is moving to use a US rule change opening <b>401(k) plans</b> to the asset class to move past a bruising year.</li>
-        <li>Higher-for-longer floating-rate burdens (with UBS and BofA forecasting more 2027 hikes) are the main pressure on interest coverage.</li>
+        <li><b>Nscale</b>, an Nvidia-backed developer, paused construction of its West Virginia campus, which was meant to supply compute to Anthropic under a deal worth up to $45B. It cited financing pressure. Eurasia Business News reports Nscale is <b>considering selling</b> the project.</li>
+        <li>Texas grid operator ERCOT postponed 18 AI data-center projects.</li>
+        <li>Hyperscaler credit spreads widened from ~100bp in January to ~165bp in November (24/7 Wall St). CNBC's Pippa Stevens: "There's just too much concentration in this theme now. So lenders are saying I want more protection."</li>
+        <li>Mizuho (via AP): the key question is whether developers can fund AI capacity at sustainable returns.</li>
       </ul>
     </div>
     <div class="card">
-      <h2><span class="ic"></span>Deal Tape (Dec 10)</h2>
+      <h2><span class="ic"></span>Private Credit &amp; Deal Tape</h2>
       <ul>
-        <li><b>Advent &amp; Bain</b> near a £8.8B (~$11.4B) take-private of Melrose (GKN Aerospace); board willing to recommend; shares +22%.</li>
-        <li><b>Pantheon</b> closes $10.1B fifth secondaries program, nearly double its predecessor. Secondaries are the liquidity valve.</li>
-        <li><b>Bristol Myers</b> to buy Halia Therapeutics for $1.8B cash.</li>
-        <li><b>Ares</b> takes a minority stake in Copenhagen Infrastructure Partners as Vestas trims.</li>
-        <li><b>Stonepeak</b> takes full control of Chicago parking meters via its core open-end fund.</li>
-        <li>GP-led CVs: Goldman leads a $500M Kohlberg single-asset CV; ICG leads Silver Lake's Software AG CV.</li>
-        <li>Clearlake into Troon (TPG and Leonard Green exit); GrowthCurve majority of TailorMed; Bullhound closes €320M Fund VII.</li>
+        <li><b>Defaults:</b> 78% of PitchBook LCD survey respondents expect private-credit defaults to rise by 1Q27. BDC non-accruals hit records in 2026.</li>
+        <li><b>Distribution push:</b> managers are moving to use the 401(k) rule change to broaden their funding base after a difficult year (Bloomberg).</li>
+        <li><b>This week's tape:</b> Advent/Bain near a £8.8B Melrose take-private; Pantheon closes a $10.1B secondaries program; BMS–Halia for $1.8B; Ares minority stake in CIP.</li>
+        <li>No major new PE/private-credit deal had been reported by midday Friday. December activity is skewed toward secondaries and continuation vehicles, which serve as the liquidity outlet.</li>
       </ul>
     </div>
   </div>
   <div class="card">
-    <h2><span class="ic"></span>AI Infrastructure Financing — The Private Market Fault Line</h2>
-    <p>Nscale's Monarch campus pause is a <b>private-funding</b> event: a project-finance stack that did not close. Together with ERCOT delaying 18 AI-related projects (~11 GW) and Musk warning on X that AI infrastructure financing is tightening, it suggests the private-credit and infrastructure capital behind the data-center buildout is repricing risk. Watch for re-cut terms on data-center ABS and construction loans, and whether hyperscalers step in to backstop partners. The Anthropic lockup expiry on Dec 15 adds a public-market supply test for the AI private-to-public pipeline.</p>
+    <h2><span class="ic"></span>Read-Through</h2>
+    <p>Today's equity bounce did <b>not</b> extend to leveraged AI infrastructure. The Nscale sale reports suggest the project-finance market is still closed to marginal builders. If Nscale sells the campus, the buyer and the price (a hyperscaler, an infrastructure fund, or a distressed buyer) will help price private AI-infrastructure assets. Monday's Oracle print and Tuesday's Anthropic lockup expiry are the next public signals for private AI valuations.</p>
   </div>
 `;
 
@@ -525,43 +522,42 @@ document.getElementById('tab-private').innerHTML = `
 document.getElementById('tab-cds').innerHTML = `
   <div class="methodology">
     <div class="mic">ℹ️</div>
-    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from the reported equity/VIX shock, cash-bond spread data (ICE BofA OAS via FRED) and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
+    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from today's equity/VIX rebound, the oil move, cash-bond context and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Index CDS — Directional Estimates <span class="badge est">EST.</span></h2>
     <table>
-      <tr><th>Index</th><th>Prior edition (est.)</th><th>Today (est.)</th><th>Direction / rationale</th></tr>
-      <tr><td class="name">CDX.NA.IG (5Y)</td><td>~68–74bp (est.)</td><td class="down">~74–80bp (est.)</td><td>Wider. 3% equity drawdown, VIX 26, and record AI-hyperscaler supply expected in 2027.</td></tr>
-      <tr><td class="name">CDX.NA.HY (5Y)</td><td>~345–365bp (est.)</td><td class="down">~385–410bp (est.)</td><td>Wider. High beta to the equity selloff; cash HY OAS already +26bp over one month.</td></tr>
-      <tr><td class="name">Tech / AI-infra CDS basket</td><td>Modestly wider (est.)</td><td class="down">Meaningfully wider (est.)</td><td>Nscale financing pause and neocloud equity drop (NBIS −10%, CRWV −6%).</td></tr>
-      <tr><td class="name">US bank / broker CDS</td><td>—</td><td class="down">Modestly wider (est.)</td><td>Banks in bear-market territory; private-credit and AI-lending exposure.</td></tr>
-      <tr><td class="name">Energy HY names</td><td>—</td><td class="down">Slightly wider (est.)</td><td>Brent −5%; the war premium starting to unwind weighs on E&amp;P credit.</td></tr>
-      <tr><td class="name">iTraxx Crossover</td><td>—</td><td class="down">Wider (est.)</td><td>STOXX −1.3%, DAX −1.8% this morning; Europe chip names hit.</td></tr>
+      <tr><th>Index</th><th>AM edition (est.)</th><th>Intraday (est.)</th><th>Direction / rationale</th></tr>
+      <tr><td class="name">CDX.NA.IG (5Y)</td><td>~74–80bp (est.)</td><td class="up">~72–77bp (est.)</td><td>Modestly tighter as equities rebound and the VIX falls ~12%. Record 2027 AI supply limits the rally.</td></tr>
+      <tr><td class="name">CDX.NA.HY (5Y)</td><td>~385–410bp (est.)</td><td class="up">~370–395bp (est.)</td><td>Tighter. HY has high beta to the equity bounce; energy names partly offset.</td></tr>
+      <tr><td class="name">Tech / AI-infra CDS basket</td><td>Meaningfully wider (est.)</td><td>Little changed / sticky (est.)</td><td>The bounce favors suppliers (AVGO, MU), not leveraged builders. The Nscale sale reports keep builder risk elevated.</td></tr>
+      <tr><td class="name">US bank / broker CDS</td><td>Modestly wider (est.)</td><td>Flat to slightly tighter (est.)</td><td>Banks remain in bear markets; little relief.</td></tr>
+      <tr><td class="name">Energy HY names</td><td>Slightly wider (est.)</td><td class="down">Wider (est.)</td><td>WTI −5.6% to ~$77; XOM/CVX −5%. The war premium unwinds against E&amp;P credit.</td></tr>
+      <tr><td class="name">Airline credit</td><td>—</td><td class="up">Tighter (est.)</td><td>Jet fuel relief; equities +8–15%.</td></tr>
+      <tr><td class="name">iTraxx Crossover</td><td>Wider (est.)</td><td>Wider on the day (est.)</td><td>Europe closed −0.9% to −1.4% before the US rebound.</td></tr>
     </table>
   </div>
   <div class="grid2">
     <div class="card">
       <h2><span class="ic"></span>Oracle (ORCL) — Sourced <span class="badge live">SOURCED</span></h2>
       <ul>
-        <li>5Y CDS hit a record <b>384.87bp</b> on Dec 4 (+21.27bp that day; Markit via Reuters/Benzinga). That compares with ~35bp in mid-2025.</li>
-        <li>2031 dollar bond (7.45% coupon) at a record <b>8.47%</b> yield (Tradeweb). Its CDS now costs more than junk-bond yields (Bloomberg data).</li>
-        <li>Debt ~$125–135B (sources differ) plus ~$288B of data-center lease commitments. Q1 FY27 FCF about −$5B; positive FCF not expected before 2H FY28.</li>
-        <li>Ratings: S&amp;P BBB− and Moody's Baa2, both on negative outlook. One notch from HY at S&amp;P.</li>
-        <li>A proposed swap of 20–25% of bonds into equity (~$27–34B), endorsed by Jim Cramer, is circulating.</li>
-        <li><b>Earnings Mon Dec 14 after close</b>; implied-volatility rank 97.6.</li>
+        <li>5Y CDS hit a record <b>384.87bp</b> on Dec 4 (Markit via Reuters), versus ~35bp in mid-2025. No fresher print was found in today's reporting.</li>
+        <li>The 2031 bond (7.45% coupon) traded at a record <b>8.47%</b> yield (Tradeweb).</li>
+        <li>Debt ~$125–135B plus ~$288B of data-center lease commitments; negative FCF.</li>
+        <li>S&amp;P BBB− / Moody's Baa2, both on negative outlook. One S&amp;P notch from high yield.</li>
+        <li><b>Earnings Mon Dec 14 after close.</b> That print will set the direction for AI credit.</li>
       </ul>
     </div>
     <div class="card">
-      <h2><span class="ic"></span>Cash Credit Context — ICE BofA OAS (sourced)</h2>
+      <h2><span class="ic"></span>Credit Context (sourced)</h2>
       <table>
-        <tr><th>Bucket</th><th>Level</th><th>1M chg</th></tr>
-        <tr><td class="name">US HY</td><td>~360bp</td><td class="down">+26bp</td></tr>
-        <tr><td class="name">US IG</td><td>~95bp</td><td class="down">+4bp</td></tr>
-        <tr><td class="name">BBB</td><td>~120bp</td><td class="down">+7bp</td></tr>
-        <tr><td class="name">BB</td><td>~214bp</td><td class="down">+14bp</td></tr>
-        <tr><td class="name">CCC</td><td>~1,359bp</td><td class="down">+48bp</td></tr>
+        <tr><th>Measure</th><th>Level</th><th>Note</th></tr>
+        <tr><td class="name">Hyperscaler spreads</td><td>~165bp</td><td class="down">from ~100bp Jan (24/7 Wall St)</td></tr>
+        <tr><td class="name">US HY OAS</td><td>~360bp</td><td class="down">+26bp 1M (pre-Thursday)</td></tr>
+        <tr><td class="name">US IG OAS</td><td>~95bp</td><td class="down">+4bp 1M</td></tr>
+        <tr><td class="name">CCC OAS</td><td>~1,359bp</td><td class="down">+48bp 1M</td></tr>
       </table>
-      <p style="margin-top:8px;font-size:11.5px">From the Finexus Dec 10 summary of FRED data, which likely predates Thursday's selloff. The aggregator's numbers don't fully reconcile with its Nov 24 report, so treat them as indicative. Citadel Securities sees IG widening to <b>120bp</b> in 2027, from ~94bp, on a record $2.3T of supply.</p>
+      <p style="margin-top:8px;font-size:11.5px">The OAS figures are the Finexus/FRED summary carried from this morning and are indicative. Citadel Securities sees IG at 120bp in 2027 on record supply and says it has "a bias to sell rallies."</p>
     </div>
   </div>
 `;
@@ -572,13 +568,14 @@ document.getElementById('tab-outlook').innerHTML = `
     <h2><span class="ic"></span>Catalyst Calendar</h2>
     <table>
       <tr><th>When</th><th>Event</th><th>Why it matters</th></tr>
-      <tr><td>Today ~9:40 ET</td><td class="name">Goolsbee, Barkin</td><td>First reads from 2027 voters after the hike and selloff</td></tr>
-      <tr><td>Today ~14:00 ET</td><td class="name">Waller, then Cook (~14:15)</td><td>Waller is the swing voice on January odds (~80% hike priced)</td></tr>
-      <tr><td>Today midnight</td><td class="name">Federal funding deadline</td><td>CR to Mar 19; vote may slip to Saturday</td></tr>
-      <tr><td>Mon Dec 14 (AMC)</td><td class="name">Oracle FQ2 earnings</td><td>Binary for AI credit: capex, FCF, financing plan, OpenAI exposure</td></tr>
-      <tr><td>Tue Dec 15</td><td class="name">Anthropic lockup expiry</td><td>~303M shares (~21% of float) become eligible for sale</td></tr>
-      <tr><td>Tue Dec 16</td><td class="name">Retail sales</td><td>Consumer resilience under 7.25% prime</td></tr>
-      <tr><td>Thu Dec 17</td><td class="name">Micron earnings</td><td>Memory pricing after the SK Hynix/Samsung rout</td></tr>
+      <tr><td>Today 14:00 / 14:15 ET</td><td class="name">Waller, then Cook</td><td>Waller is the swing voice on January (~80% hike priced)</td></tr>
+      <tr><td>Today 15:30 ET</td><td class="name">CFTC positioning</td><td>Measures how far de-grossing went this week</td></tr>
+      <tr><td>Today midnight</td><td class="name">Federal funding deadline</td><td>House CR to Mar 19 pending in Senate</td></tr>
+      <tr><td>Mon Dec 14 (AMC)</td><td class="name">Oracle FQ2 earnings</td><td>Decides AI-credit direction: capex, FCF, financing, OpenAI exposure</td></tr>
+      <tr><td>Mon Dec 14</td><td class="name">Cook removal hearing</td><td>Fed-independence risk premium</td></tr>
+      <tr><td>Tue Dec 15</td><td class="name">Anthropic lockup expiry</td><td>~303M shares eligible for sale; tests AI private-to-public valuations</td></tr>
+      <tr><td>Tue Dec 16</td><td class="name">Retail sales</td><td>Could be delayed by a shutdown</td></tr>
+      <tr><td>Thu Dec 17</td><td class="name">Micron earnings</td><td>Today's +7% raises expectations</td></tr>
       <tr><td>Fri Dec 18</td><td class="name">Quarterly options expiry</td><td>Gamma unwind into year-end liquidity</td></tr>
     </table>
   </div>
@@ -586,30 +583,30 @@ document.getElementById('tab-outlook').innerHTML = `
     <div class="card">
       <h2><span class="ic"></span>Bull Case Into Year-End</h2>
       <ul>
-        <li>Iran de-escalation is real for the first time in months. A House war-powers vote and a new Israeli PM could take $10+ off Brent and pull headline CPI down quickly.</li>
-        <li>Core CPI at 2.9% is not accelerating. If oil keeps falling, the Fed's 2027 dots look like a ceiling, not a floor.</li>
-        <li>Broadcom's beat and raise shows AI demand is intact. The problem is funding at the margin, not end demand.</li>
-        <li>Positioning washout: VIX 26, ~95% of names down, and Asia capitulation set up a reflexive bounce.</li>
+        <li>The correction line held on the first test, and the VIX fell ~12%. Thursday looks like a washout with ~95% of names down.</li>
+        <li>Oil at its lowest since August on real de-escalation signals is a direct disinflation channel for headline CPI.</li>
+        <li>AVGO/MU strength shows AI end-demand is intact. The problem is funding for marginal builders, not demand.</li>
+        <li>The long end is rallying with equities, which eases the rates pressure on valuations.</li>
       </ul>
     </div>
     <div class="card">
       <h2><span class="ic"></span>Bear Case Into Year-End</h2>
       <ul>
-        <li>No Fed put: Warsh hiked into a ~10% drawdown and markets price January at ~80%.</li>
-        <li>AI financing contagion runs from Nscale through neoclouds and Oracle to bank and private-credit books. A weak Oracle print on Monday could make it systemic.</li>
-        <li>Anthropic lockup supply, quad witching and thin December liquidity coincide next week.</li>
-        <li>Dollar at a ~21-month high tightens global conditions; the Korea and Taiwan routs show EM tech is the transmission channel.</li>
+        <li>The Fed reinforced "no put" one day after a 3% drop. Goolsbee raised "more aggressiveness," and Barkin expects Q1 price hikes.</li>
+        <li>The rebound is narrow: Nvidia at its lows, banks in bear markets, small caps lagging.</li>
+        <li>Oracle Monday, Anthropic lockup Tuesday and quad witching Friday come close together in thin December liquidity.</li>
+        <li>A shutdown plus delayed data leaves a Fed without guidance flying blind, raising the risk of a policy mistake.</li>
       </ul>
     </div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Desk Takeaways</h2>
     <ul>
-      <li><b>Oracle on Monday is the single most important event on the calendar.</b> Size AI-credit hedges (ORCL CDS, HY index, neocloud equity puts) before the print, not after.</li>
-      <li>Fade the oil-driven relief rally in equities until a Fed speaker addresses financial conditions. Waller at 2 p.m. ET is the tell.</li>
-      <li>Within AI, favour diversified suppliers (Broadcom-type demand visibility) over leveraged infrastructure builders. The dispersion trade has room to run.</li>
-      <li>Rates: the 10Y at 4.85–5.05% is a range, not a trend. The flight-to-quality bid fades if equities stabilize, and deficit supply keeps the long end heavy.</li>
-      <li>Brent's war premium is unwinding but not gone (pre-war ~$72). Don't reach for energy credit on the bounce.</li>
+      <li><b>Don't chase the bounce into Oracle.</b> Hedge AI credit (ORCL CDS, HY index, neocloud puts) before Monday's close; today's tighter spreads make protection cheaper.</li>
+      <li>Keep the AI dispersion trade: long demand-backed suppliers (AVGO, MU), underweight leveraged builders and names with governance overhangs.</li>
+      <li>The oil rotation (long airlines, short energy) is crowded after a 5–6% move. Size it for Iran headline risk over the weekend.</li>
+      <li>Rates: the 10Y range is 4.85–5.05%. Waller at 2 p.m. is the near-term risk; a hawkish Waller pushes the 2Y back toward 4.8%.</li>
+      <li>Watch the Senate tonight. Markets can absorb a short lapse, but not a long data blackout.</li>
     </ul>
   </div>
 `;
