@@ -216,13 +216,13 @@
       </div>
     </div>
     <div class="header-meta">
-      <div><span class="dot"></span><span class="live">LATE-SESSION UPDATE</span> — Friday, Dec 11, 2026</div>
-      <div>Data as of ~12:05 PT / 15:05 ET unless noted · replaces the 13:00 ET intraday edition · not closing prints</div>
+      <div><span class="dot"></span><span class="live">CLOSING EDITION</span> — Friday, Dec 11, 2026</div>
+      <div>Index data at the 16:00 ET close (Yahoo quote strip; day % confirmed by TipRanks wrap) · replaces the 15:05 ET late-session update</div>
     </div>
   </div>
   <div class="banner">
     <span class="tag">LEAD</span>
-    <span class="msg"><b>Waller shuts the door on a Fed put</b>: a correction in AI equities or corporate bonds "is fine"; his biggest concern is <b>bank exposure to AI financing</b>; the Fed can "do a few" hikes and "may have to do more." The rebound <b>fades</b>: S&amp;P <b>+0.4% to ~7,075</b> (from +1.1% at 11:30 ET), Dow <b>slightly negative</b>, Nasdaq +1.05%. Oil holds the drop (<b>WTI −5.9% to ~$77</b>). Senate advanced the stopgap <b>85–14</b>; final passage still pending at our last check.</span>
+    <span class="msg"><b>Closing bell: a mixed Friday caps a second straight losing week.</b> S&amp;P <b>+0.28% to 7,066.17</b>, only ~0.4% above the ~7,037 correction line; Dow <b>−0.32%</b>; Nasdaq <b>+1.09%</b>; Russell −0.20%. Weekly losses were ~3% for the S&amp;P and Dow. The rebound faded after <b>Waller said an AI correction is "fine"</b> and named bank exposure to AI financing his "biggest concern." <b>WTI −5.8% to ~$77</b>; 10Y <b>4.88% (−4.6bp)</b>. The Senate stopgap cleared cloture 85–14; we had not confirmed final passage at publication. <b>Oracle reports Monday.</b></span>
   </div>
   <div class="ticker-wrap">
     <div class="ticker-track" id="tickerTrack"></div>
@@ -241,31 +241,32 @@
 </main>
 
 <div class="footer-note">
-  US Market Intelligence Brief · Desk edition for internal use · Synthesized from public reporting (Yahoo Finance live blog and quotes, The Company Chronicle, StockTitan, Around Prague, TheStreet, SquawkNews, Roic.ai, GovExec, The Hill via Yahoo, political.org, Reuters via AOL, and earlier-cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Late-session figures are snapshots around 15:05 ET; sources differ by timestamp, and none is a close.
+  US Market Intelligence Brief · Closing edition · Synthesized from public reporting (Yahoo Finance live blog and quotes, TipRanks closing wrap, Newsquawk via StockNow, The Library, TheStreet, GovExec, Heritage Review, Express Gazette, Wisevoter, SquawkNews, Roic.ai, and earlier-cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Single-stock moves marked "~" are approximate.
 </div>
 
 <script>
 // ---------- TICKER DATA ----------
 const tickerData = [
-  {lbl:"S&P 500", val:"7,075.34", chg:"+28.77 (+0.41%)", dir:"up"},
-  {lbl:"DOW", val:"49,110.32", chg:"−38.27 (−0.08%)", dir:"down"},
-  {lbl:"NASDAQ", val:"23,579.35", chg:"+245.01 (+1.05%)", dir:"up"},
-  {lbl:"RUSSELL 2000", val:"2,653.86", chg:"+0.03%", dir:"flat"},
-  {lbl:"VIX", val:"23.20", chg:"−11.6%", dir:"up"},
+  {lbl:"S&P 500", val:"7,066.17", chg:"+19.60 (+0.28%)", dir:"up"},
+  {lbl:"DOW", val:"48,993.88", chg:"−154.71 (−0.32%)", dir:"down"},
+  {lbl:"NASDAQ", val:"23,587.96", chg:"+253.62 (+1.09%)", dir:"up"},
+  {lbl:"RUSSELL 2000", val:"2,647.75", chg:"−0.20%", dir:"down"},
+  {lbl:"VIX", val:"23.51", chg:"−10.4%", dir:"up"},
   {lbl:"FED FUNDS", val:"4.00–4.25%", chg:"+25bp Dec 9", dir:"down"},
-  {lbl:"JAN HIKE ODDS", val:"~67%", chg:"post-Waller", dir:"down"},
-  {lbl:"UST 10Y", val:"4.89%", chg:"−3.8bp", dir:"up"},
-  {lbl:"BRENT", val:"~$83.4", chg:"−5.4%", dir:"up"},
-  {lbl:"WTI", val:"$77.06", chg:"−5.9%", dir:"up"},
-  {lbl:"GOLD", val:"~$3,742", chg:"−0.1%", dir:"flat"},
-  {lbl:"BITCOIN", val:"~$46,580", chg:"−1.5%", dir:"down"},
-  {lbl:"USD/JPY", val:"~161.2", chg:"MoF warning", dir:"flat"},
-  {lbl:"AVGO", val:"~$351", chg:"+8.8%", dir:"up"},
-  {lbl:"MU", val:"", chg:"+6.8%", dir:"up"},
-  {lbl:"NVDA", val:"", chg:"+2.0%", dir:"up"},
-  {lbl:"UAL", val:"", chg:"+10.4%", dir:"up"},
-  {lbl:"XOM", val:"", chg:"−4.6%", dir:"down"},
-  {lbl:"DELL", val:"~$302", chg:"−8.5%", dir:"down"},
+  {lbl:"UST 10Y", val:"4.88%", chg:"−4.6bp", dir:"up"},
+  {lbl:"WTI", val:"$77.13", chg:"−5.8%", dir:"up"},
+  {lbl:"BRENT", val:"~$83", chg:"~−6%", dir:"up"},
+  {lbl:"GOLD", val:"$3,742.90", chg:"−0.1%", dir:"flat"},
+  {lbl:"BITCOIN", val:"~$46,556", chg:"−1.6%", dir:"down"},
+  {lbl:"DXY", val:"~105.6", chg:"low 104.95", dir:"flat"},
+  {lbl:"USD/JPY", val:"~161.7", chg:"MoF warning", dir:"flat"},
+  {lbl:"AVGO", val:"", chg:"~+8%", dir:"up"},
+  {lbl:"MU", val:"", chg:"~+6%", dir:"up"},
+  {lbl:"META", val:"", chg:"~+5%", dir:"up"},
+  {lbl:"NVDA", val:"", chg:"~+2% off 52w low", dir:"up"},
+  {lbl:"AAL", val:"", chg:"~+9%", dir:"up"},
+  {lbl:"CVX", val:"", chg:"~−5%", dir:"down"},
+  {lbl:"DELL", val:"", chg:"~−9%", dir:"down"},
   {lbl:"ORCL 5Y CDS", val:"384.9bp", chg:"record Dec 4", dir:"down"},
 ];
 function renderTicker(){
@@ -307,19 +308,19 @@ function renderNav(){
 // ---------- OVERVIEW ----------
 document.getElementById('tab-overview').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">S&amp;P 500</div><div class="k-val">7,075.34</div><div class="k-chg up">+0.41% · faded from +1.1%</div></div>
-    <div class="kpi"><div class="k-lbl">Dow</div><div class="k-val">49,110.32</div><div class="k-chg down">−38 pts (−0.08%)</div></div>
-    <div class="kpi"><div class="k-lbl">Nasdaq Comp</div><div class="k-val">23,579.35</div><div class="k-chg up">+1.05%</div></div>
-    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">23.20</div><div class="k-chg up">−11.6% from 26.23</div></div>
-    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">4.89%</div><div class="k-chg up">−3.8bp</div></div>
-    <div class="kpi"><div class="k-lbl">WTI</div><div class="k-val">$77.06</div><div class="k-chg up">−5.9% · lowest since Aug</div></div>
-    <div class="kpi"><div class="k-lbl">Cushion to −10%</div><div class="k-val">~0.5%</div><div class="k-chg flat">correction line ~7,037</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P 500 (close)</div><div class="k-val">7,066.17</div><div class="k-chg up">+0.28% · ~−3% wk</div></div>
+    <div class="kpi"><div class="k-lbl">Dow (close)</div><div class="k-val">48,993.88</div><div class="k-chg down">−0.32% · ~−3% wk</div></div>
+    <div class="kpi"><div class="k-lbl">Nasdaq (close)</div><div class="k-val">23,587.96</div><div class="k-chg up">+1.09% · ~−2.5% wk</div></div>
+    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">23.51</div><div class="k-chg up">−10.4%</div></div>
+    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">4.88%</div><div class="k-chg up">−4.6bp</div></div>
+    <div class="kpi"><div class="k-lbl">WTI</div><div class="k-val">$77.13</div><div class="k-chg up">−5.8% · ~−7% wk</div></div>
+    <div class="kpi"><div class="k-lbl">Cushion to −10%</div><div class="k-val">~0.4%</div><div class="k-chg flat">correction line ~7,037</div></div>
   </div>
 
   <div class="card">
     <h2><span class="ic"></span>The Session in One Paragraph</h2>
-    <p><b>The afternoon belonged to Waller.</b> Speaking at the Atlantic Council at 2 p.m. ET, the governor said he backed Wednesday's 25bp hike without dissent because the dot plot "showed an appropriately hawkish signal," and that 25bp in December plus 25bp in January would equal a 50bp move. He said the Fed can "do a few" hikes and, if inflation doesn't fall, "may have to do more." On markets, he said a correction in AI through equities or corporate bonds would be "fine." His <b>"biggest concern"</b> is how regulated banks are exposed to the AI boom and its financing. He also confirmed he received an email from President Trump and said "I read it and deleted it." That is the clearest statement yet that the FOMC will not cushion an AI-credit unwind.</p>
-    <p><b>The rebound faded but held.</b> The S&amp;P was up 1.1% at 11:30 ET and is now +0.4% at ~7,075, only ~0.5% above the ~7,037 correction line. The Dow is slightly negative and the Russell is flat. AI hardware kept its gains (Broadcom +8.8%, Micron +6.8%, Nvidia +2%), as did airlines (UAL +10%, AAL +10%). Energy is down ~4% with <b>WTI at ~$77</b> after the House Iran vote and Netanyahu's ouster. Dell is −8.5% on export-control scrutiny of AI servers. In Washington, the Senate advanced the House stopgap <b>85–14</b>. GovExec at 1:24 p.m. ET said the final vote was "expected later today." One outlet reported passage, but we could not confirm it. If the Senate doesn't agree to an expedited vote, a short weekend lapse is possible.</p>
+    <p><b>A mixed close and a second losing week.</b> The S&amp;P 500 finished <b>+0.28% at 7,066.17</b>. It was up 1.1% at 11:30 ET and +0.9% at 1:45 ET before giving back most of the gain after Waller spoke. The Dow closed <b>−0.32% at 48,993.88</b>, its second red day. The Nasdaq held <b>+1.09%</b> on AI hardware and Meta, and the Russell 2000 slipped 0.2%. TipRanks puts the weekly loss at ~3% for the S&amp;P and Dow and nearly 2% for the Nasdaq. The S&amp;P closed only ~0.4% above the ~7,037 level that would mark a 10% correction from its 7,818.93 record.</p>
+    <p><b>Why it faded.</b> At 2 p.m. ET Governor Waller said the Fed can "do a few" hikes and "may have to do more." He called a correction in AI equities or corporate bonds "fine" and said bank exposure to AI financing is his "biggest concern." Money markets (via Newsquawk) still price only about two 25bp hikes in 2027, down from two to three earlier in the week, because the <b>oil drop</b> is pulling breakevens lower. That bond rally (10Y −4.6bp to 4.88%, bull-flattening) is why the S&amp;P stayed positive. <b>Winners</b> at the close: Broadcom (~+8%), Micron (~+6%), Meta (~+5%), Anthropic (ANT, +4%), airlines (AAL +9%, LUV +7%) and Nvidia (+2% after a 52-week low of $123.88). <b>Losers</b>: Dell (~−9%), Chevron and Exxon (~−5%), Salesforce, Alphabet and MicroStrategy. <b>Washington:</b> the Senate advanced the March 19 stopgap 85–14, and GovExec expected a final vote later Friday. We had not confirmed final passage at publication. If it slips to Saturday, a brief, low-impact funding lapse is possible.</p>
   </div>
 
   <div class="bridge">
@@ -332,7 +333,8 @@ document.getElementById('tab-overview').innerHTML = `
       <div class="bitem hot"><div class="bdate">DEC 10 (THU)</div><div class="btxt">In-line CPI (3.7% y/y) + Nscale's financing pause on its West Virginia campus (built to supply Anthropic): <b>Dow −1,587, S&amp;P −2.91% to 7,046.57, VIX 26</b>. About 95% of S&amp;P members fell.</div></div>
       <div class="bitem"><div class="bdate">DEC 11 (FRI) PRE-MARKET</div><div class="btxt">Asia chip rout (KOSPI −4.5% to −5.4%, SK Hynix −8%); Europe −1% to −1.4%; US futures flat.</div></div>
       <div class="bitem"><div class="bdate">DEC 11 (FRI) MIDDAY</div><div class="btxt">The US <b>halts the global sell-off</b>: S&amp;P +1.1% at its high; WTI −5.6% on the House Iran vote and new Israeli PM. Goolsbee and Barkin stay hawkish. Senate advances the CR 85–14.</div></div>
-      <div class="bitem hot"><div class="bdate">DEC 11 (FRI) 14:00 ET — THIS UPDATE</div><div class="btxt"><b>Waller</b>: an AI correction is "fine"; bank exposure to AI financing is his "biggest concern"; "do a few" hikes, maybe more. The S&amp;P fades to <b>+0.4%</b>, the Dow turns slightly red, and January hike odds are ~67%.</div></div>
+      <div class="bitem"><div class="bdate">DEC 11 (FRI) 14:00 ET</div><div class="btxt"><b>Waller</b>: an AI correction is "fine"; bank exposure to AI financing is his "biggest concern"; "do a few" hikes, maybe more. The rally fades.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 11 (FRI) CLOSE — THIS EDITION</div><div class="btxt">The S&amp;P closes <b>+0.28% at 7,066</b>, ~0.4% above the correction line. The Dow closes −0.32%, the Nasdaq +1.09%. It is a <b>second straight weekly loss</b>, ~3% for the S&amp;P and Dow. WTI ends at $77, about −7% on the week.</div></div>
       <div class="bitem"><div class="bdate">NEXT WEEK</div><div class="btxt"><b>Oracle earnings Mon Dec 14 (after close)</b> · Cook hearing Dec 14 · Anthropic lockup expiry Dec 15 · Retail sales Dec 16 · Micron Dec 17 · Quad witching Dec 18.</div></div>
     </div>
   </div>
@@ -349,7 +351,7 @@ document.getElementById('tab-overview').innerHTML = `
       <li><b>No Fed put, now on the record</b><span>Goolsbee ("more aggressiveness"), Barkin (not a "financial-conditions guy") and now Waller ("a correction in AI… is fine") together are as explicit as Fed rejection of a put gets. Waller moved the risk focus from AI equities to <b>bank balance sheets</b>, which supports keeping bank CDS hedges.</span></li>
       <li><b>The war premium unwinds</b><span>The House war-powers vote and a new Israeli PM bring WTI to its lowest since August. This is disinflationary for headline CPI and supportive for airlines, but energy equities and HY energy credit lose their support.</span></li>
       <li><b>Oracle is the systemic test</b><span>Record CDS, 8%+ bond yields and heavy lease commitments. Monday's print decides whether this week's AI-financing scare is contained or spreads.</span></li>
-      <li><b>Washington tail risks</b><span>The CR cleared Senate cloture 85–14, but final passage was unconfirmed at publication, so a short weekend lapse is possible. Waller confirmed a Trump email ("read it and deleted it"), and Cook's Dec 14 removal hearing keeps Fed-independence questions open.</span></li>
+      <li><b>Washington tail risks</b><span>The CR cleared Senate cloture 85–14, but final passage was still unconfirmed after the close, so a short weekend lapse is possible. Waller confirmed a Trump email ("read it and deleted it"), and Cook's Dec 14 removal hearing keeps Fed-independence questions open.</span></li>
     </ul>
   </div>
 `;
@@ -360,17 +362,17 @@ document.getElementById('tab-macro').innerHTML = `
     <div class="kpi"><div class="k-lbl">CPI y/y (Nov)</div><div class="k-val">3.7%</div><div class="k-chg flat">in line</div></div>
     <div class="kpi"><div class="k-lbl">CPI m/m</div><div class="k-val">−0.1%</div><div class="k-chg flat">energy-driven</div></div>
     <div class="kpi"><div class="k-lbl">Core CPI y/y</div><div class="k-val">2.9%</div><div class="k-chg flat">+0.2% m/m</div></div>
-    <div class="kpi"><div class="k-lbl">Senate CR cloture</div><div class="k-val">85–14</div><div class="k-chg flat">final vote pending</div></div>
+    <div class="kpi"><div class="k-lbl">Senate CR cloture</div><div class="k-val">85–14</div><div class="k-chg flat">final unconfirmed at close</div></div>
     <div class="kpi"><div class="k-lbl">Iran war-powers</div><div class="k-val">213–208</div><div class="k-chg up">House passed</div></div>
     <div class="kpi"><div class="k-lbl">FY27 deficit (2 mo)</div><div class="k-val">$587B</div><div class="k-chg down">+28% y/y</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Shutdown Watch — Midnight Tonight</h2>
+      <h2><span class="ic"></span>Shutdown Watch — Midnight Tonight (status at close)</h2>
       <ul>
         <li>On Dec 9 the House passed a clean stopgap, 344–74, funding the government through <b>March 19</b> (Reuters via SCMP).</li>
         <li>The Senate failed to advance its own broader package, which included agriculture, defence and other policy. Democrats pushed to limit Iran war funding. Earlier in the week, leaders postponed a test vote on a vehicle bill (Bloomberg Government).</li>
-        <li><b>Update:</b> the Senate voted <b>85–14</b> on Friday to advance the House bill. GovExec (1:24 p.m. ET) says a final vote is "expected later today." Schumer called the bill viable "while far from perfect," Trump backs it, and Thune said he is "disappointed that we're not doing more today." Without unanimous consent to speed it up, Senate rules push the final vote to Saturday, which would mean a brief lapse that one report says would have "minimal practical effect." Sen. Rick Scott is seeking a daylight-saving-time vote commitment. One outlet reported final passage, but we could not confirm it against a primary source.</li>
+        <li><b>Update:</b> the Senate voted <b>85–14</b> on Friday to advance the House bill. GovExec (1:24 p.m. ET) says a final vote is "expected later today." Schumer called the bill viable "while far from perfect," Trump backs it, and Thune said he is "disappointed that we're not doing more today." Without unanimous consent to speed it up, Senate rules push the final vote to Saturday, which would mean a brief lapse that one report says would have "minimal practical effect." Sen. Rick Scott is seeking a daylight-saving-time vote commitment. After the close, accounts still conflict: Express Gazette and Heritage Review headlines say the Senate "passed" or "cleared" the bill and averted a shutdown, but Heritage's text describes the 85–14 vote as ending debate. Newsquawk said voting was "continuing." <b>We have not confirmed final passage.</b> The Duckworth–Kaine amendment to defund offensive Iran operations was left out.</li>
         <li>Also Friday: the House passed a five-year <b>farm bill</b>, 376–43 (year-round E15; two-year delay to food-assistance reforms). It now goes to the Senate.</li>
         <li>Market read: a short lapse is usually a non-event for risk, but it would delay data releases (retail sales Dec 16) at a moment when a data-dependent Fed without guidance needs them most.</li>
       </ul>
@@ -389,7 +391,7 @@ document.getElementById('tab-macro').innerHTML = `
     <h2><span class="ic"></span>Energy &amp; Geopolitics</h2>
     <p><b>Iran:</b> the House voted 213–208 to end US military involvement in the Iran conflict unless Congress authorizes force. Whether the Senate acts, and whether the measure would survive a veto, is unclear. Markets are treating it as a signal of political fatigue with the war. <b>Israel:</b> Gadi Eisenkot's new minority government replaces Netanyahu, and reports say Trump welcomed the new premier.</p>
     <p><b>Ukraine:</b> Trump says Putin agreed to holiday ceasefires from Dec 31 to Jan 2 and Jan 6 to Jan 8. A Dec 24–26 pause is under consideration, and a 3,404-prisoner swap has been finalized. Ukraine has not confirmed. <b>Japan:</b> USD/JPY is ~161.2 after Finance Minister Katayama said Tokyo "won't hesitate to take decisive action." The BOJ is widely expected to hike to 1.5% next Friday, a risk to global term premia.</p>
-    <p><b>Oil:</b> Brent fell from Thursday's $90.18 settlement to ~$83–85. WTI fell from $81.91 to ~$77, a 5–7% intraday drop and its lowest since August. Both are on track for weekly losses. Brent is still ~$11–13 above its ~$72 pre-war level. <b>Second-order effects:</b> airlines are up 8–15% (DAL +8%, UAL +11%, AAL +10%, ALK +12%) and Exxon/Chevron are down ~5%. Headline CPI gets help in December/January, but Barkin's Q1 price-pass-through warning limits how much of that reaches core.</p>
+    <p><b>Oil:</b> Brent fell from Thursday's $90.18 settlement to ~$83 (~−6%). WTI's front month closed near <b>$77.13 (−5.8%)</b>, its lowest since August, and is down about 7% on the week (TipRanks). Other drivers: record Hormuz export volumes despite continued tanker attacks, and the IEA cutting its 2027 supply forecast by 1.3 mb/d while still projecting a ~2.5 mb/d surplus. Brent is still ~$11–13 above its ~$72 pre-war level. <b>Second-order effects:</b> airlines are up 8–15% (DAL +8%, UAL +11%, AAL +10%, ALK +12%) and Exxon/Chevron are down ~5%. Headline CPI gets help in December/January, but Barkin's Q1 price-pass-through warning limits how much of that reaches core.</p>
   </div>
 `;
 
@@ -398,10 +400,10 @@ document.getElementById('tab-rates').innerHTML = `
   <div class="kpi-strip">
     <div class="kpi"><div class="k-lbl">Fed Funds</div><div class="k-val">4.00–4.25%</div><div class="k-chg down">+25bp Dec 9</div></div>
     <div class="kpi"><div class="k-lbl">2Y</div><div class="k-val">~4.71%</div><div class="k-chg up">−4bp (midday)</div></div>
-    <div class="kpi"><div class="k-lbl">10Y</div><div class="k-val">4.89%</div><div class="k-chg up">−3.8bp (15:04 ET)</div></div>
+    <div class="kpi"><div class="k-lbl">10Y (close)</div><div class="k-val">4.88%</div><div class="k-chg up">−4.6bp</div></div>
     <div class="kpi"><div class="k-lbl">30Y</div><div class="k-val">~5.25%</div><div class="k-chg up">−4bp (midday)</div></div>
     <div class="kpi"><div class="k-lbl">2027 median dot</div><div class="k-val">4.6%</div><div class="k-chg down">from 4.1% (Sep)</div></div>
-    <div class="kpi"><div class="k-lbl">Jan hike odds</div><div class="k-val">~67%</div><div class="k-chg flat">per Roic, post-Waller</div></div>
+    <div class="kpi"><div class="k-lbl">2027 hikes priced</div><div class="k-val">~2 × 25bp</div><div class="k-chg up">from 2–3 (Newsquawk)</div></div>
   </div>
   <div class="grid2">
     <div class="card">
@@ -420,47 +422,49 @@ document.getElementById('tab-rates').innerHTML = `
       <table>
         <tr><th>Tenor</th><th>Dec 8</th><th>Dec 9</th><th>Today (intraday)</th></tr>
         <tr><td class="name">2Y</td><td>4.83</td><td>4.78</td><td class="up">~4.71 (midday)</td></tr>
-        <tr><td class="name">10Y</td><td>5.01</td><td>4.92</td><td class="up">4.89 (15:04 ET)</td></tr>
+        <tr><td class="name">10Y</td><td>5.01</td><td>4.92</td><td class="up">4.88 (close, −4.6bp)</td></tr>
         <tr><td class="name">30Y</td><td>5.38</td><td>5.31</td><td class="up">~5.25</td></tr>
         <tr><td class="name">10Y TIPS</td><td>2.88</td><td>2.81</td><td>—</td></tr>
       </table>
-      <p style="margin-top:10px;font-size:11.5px">Dec 8–9: Fed H.15 closes. Today: Eurasia Business News late-morning snapshot (2Y/10Y/30Y each −4bp) and the Yahoo ^TNX widget (4.875–4.889%). Sources differ by a few bp depending on time.</p>
+      <p style="margin-top:10px;font-size:11.5px">Dec 8–9: Fed H.15 closes. Today: the 10Y is Yahoo's closing quote (4.883%). The 2Y and 30Y are late-morning snapshots (Eurasia Business News, each −4bp), and no closing prints were found. Newsquawk describes the curve as "bull flattening." Sources differ by a few bp depending on time.</p>
     </div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Rates Read-Through</h2>
-    <p>The bond rally is mostly <b>oil</b>: a ~6% crude drop lowers breakevens across the curve. Waller did not reverse it. The 10Y gave back only a few bp from its midday low and is at 4.89%, down 3.8bp. Equities took the hit instead, with the S&amp;P fading from +1.1% to +0.4%. That pattern fits a market that reads Waller as <b>endorsing tighter financial conditions</b> rather than as a fresh rates shock. "Dec + Jan = 50bp" implies January is the base case, while the reported ~67% January odds suggest the market isn't fully there. Desk bias: the 10Y range is <b>4.85–5.05%</b>, and the 2Y has more upside risk than the 10Y. Waller's bank-exposure remark adds a small flight-to-quality bid at the front end if Oracle disappoints Monday.</p>
+    <p>The bond rally is mostly <b>oil</b>: a ~6% crude drop lowers breakevens across the curve. Waller did not reverse it. Equities took the hit instead, with the S&amp;P fading from +1.1% to +0.28% at the close. The 10Y closed at 4.88% (−4.6bp). That pattern fits a market that reads Waller as <b>endorsing tighter financial conditions</b> rather than as a fresh rates shock. The DXY touched 104.95 before recovering to ~105.6. "Dec + Jan = 50bp" implies January is the base case, while the reported ~67% January odds suggest the market isn't fully there. Desk bias: the 10Y range is <b>4.85–5.05%</b>, and the 2Y has more upside risk than the 10Y. Waller's bank-exposure remark adds a small flight-to-quality bid at the front end if Oracle disappoints Monday.</p>
   </div>
 `;
 
 // ---------- EQUITIES ----------
 document.getElementById('tab-equities').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">Russell 2000</div><div class="k-val">2,653.86</div><div class="k-chg flat">+0.03%</div></div>
-    <div class="kpi"><div class="k-lbl">S&amp;P week</div><div class="k-val">~−3%</div><div class="k-chg down">still a weekly loss</div></div>
-    <div class="kpi"><div class="k-lbl">Broadcom</div><div class="k-val">+8.8%</div><div class="k-chg up">~$351</div></div>
-    <div class="kpi"><div class="k-lbl">Micron</div><div class="k-val">+6.8%</div><div class="k-chg up">AI auto chip</div></div>
-    <div class="kpi"><div class="k-lbl">Dell</div><div class="k-val">−8.5%</div><div class="k-chg down">export-control scrutiny</div></div>
+    <div class="kpi"><div class="k-lbl">Russell 2000</div><div class="k-val">2,647.75</div><div class="k-chg down">−0.20%</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P week</div><div class="k-val">~−3%</div><div class="k-chg down">2nd straight weekly loss</div></div>
+    <div class="kpi"><div class="k-lbl">Broadcom</div><div class="k-val">~+8%</div><div class="k-chg up">~$348–351</div></div>
+    <div class="kpi"><div class="k-lbl">Micron</div><div class="k-val">~+6%</div><div class="k-chg up">LPDDR6 auto samples</div></div>
+    <div class="kpi"><div class="k-lbl">Dell</div><div class="k-val">~−9%</div><div class="k-chg down">Nvidia supply-model shift</div></div>
     <div class="kpi"><div class="k-lbl">Big banks</div><div class="k-val">8 of 10</div><div class="k-chg down">in bear markets</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Today's Movers (Dec 11, intraday)</h2>
+      <h2><span class="ic"></span>Today's Movers (Dec 11, close / late session)</h2>
       <table>
         <tr><th>Name</th><th>Move</th><th>Driver</th></tr>
         <tr><td class="name">Stitch Fix (SFIX)</td><td class="up">+50.9%</td><td>Revenue above its own expectations</td></tr>
-        <tr><td class="name">Broadcom (AVGO)</td><td class="up">+8.8%</td><td>Post-earnings re-rate (Dec 9 report); ~$351</td></tr>
-        <tr><td class="name">Micron (MU)</td><td class="up">+6.8%</td><td>Shipped chip for AI-powered autos</td></tr>
-        <tr><td class="name">Meta (META)</td><td class="up">+5.4%</td><td>~$685 (11:30 ET)</td></tr>
-        <tr><td class="name">Airlines</td><td class="up">+8% to +15%</td><td>Oil −6%; UAL +10.4%, AAL +10.0%, LUV +7.8%, DAL +7.7%; JETS +7.7%</td></tr>
-        <tr><td class="name">Nvidia (NVDA)</td><td class="up">+2.0%</td><td>Rebounded after touching its lowest since May 2025 in the morning; StoneX cut its target to $200 (Buy kept)</td></tr>
-        <tr><td class="name">Exxon / XLE</td><td class="down">−4.6% / −4.1%</td><td>Crude slide</td></tr>
-        <tr><td class="name">Dell (DELL)</td><td class="down">−8.5%</td><td>~$302; export-control scrutiny of AI servers</td></tr>
+        <tr><td class="name">Broadcom (AVGO)</td><td class="up">~+8%</td><td>FQ4 AI semis revenue $22.3B (+245% y/y), raised FY27 AI outlook</td></tr>
+        <tr><td class="name">Micron (MU)</td><td class="up">~+6%</td><td>First qualified automotive LPDDR6 samples; UBS DRAM/HBM call</td></tr>
+        <tr><td class="name">Meta (META)</td><td class="up">~+5%</td><td>Nasdaq leader with AVGO/NVDA</td></tr>
+        <tr><td class="name">Anthropic (ANT)</td><td class="up">+4%</td><td>Ahead of Tuesday lockup expiry</td></tr>
+        <tr><td class="name">Airlines</td><td class="up">+7% to +15%</td><td>Oil −6%; AAL +9%, LUV +7% at close (TipRanks); UAL ~+9% late; JBLU/ULCC >+15% intraday</td></tr>
+        <tr><td class="name">Nvidia (NVDA)</td><td class="up">~+2%</td><td>Rebounded after a 52-week low of $123.88; StoneX cut its target to $200 (Buy kept)</td></tr>
+        <tr><td class="name">Chevron / Exxon</td><td class="down">~−5% / ~−5%</td><td>Crude slide; FANG −5%</td></tr>
+        <tr><td class="name">Dell (DELL)</td><td class="down">~−9%</td><td>Nvidia to keep ownership of AI systems supplied to regional clouds; CFO sees PC volumes −12% to −15% next year (Reuters via The Library)</td></tr>
+        <tr><td class="name">Nebius (NBIS)</td><td class="down">−6%</td><td>Neocloud funding worries (Nscale pause)</td></tr>
         <tr><td class="name">GameStop (GME)</td><td class="down">−15%</td><td>Filing to sell up to 600M new shares</td></tr>
         <tr><td class="name">RH</td><td class="down">−18.9%</td><td>Guidance correction</td></tr>
         <tr><td class="name">Johnson Outdoors (JOUT)</td><td class="down">−22.8%</td><td>FQ4 sales −23.5%</td></tr>
       </table>
-      <p style="margin-top:8px;font-size:11.5px">Index levels are Yahoo's 15:04 ET quote strip. Single-stock moves come from The Company Chronicle (~14:17 ET), StockTitan (~13:01 ET) and Around Prague; times vary, and none is a close.</p>
+      <p style="margin-top:8px;font-size:11.5px">Index closes: Yahoo quote strip, with day % confirmed by TipRanks (21:02 UTC). Single-stock figures marked "~" mix the TipRanks close with late-session prints (The Library, 15:02 ET), so they are approximate.</p>
     </div>
     <div class="card">
       <h2><span class="ic"></span>Thursday Recap (Dec 10 close)</h2>
@@ -483,8 +487,8 @@ document.getElementById('tab-equities').innerHTML = `
   <div class="card">
     <h2><span class="ic"></span>Equity Read-Through</h2>
     <ul>
-      <li><b>Correction avoided, barely.</b> At ~7,075 the S&amp;P is ~9.5% below its 7,818.93 record, only ~0.5% above the ~7,037 correction line. The afternoon fade after Waller leaves little room into Monday's Oracle print. Wells Fargo says CTAs keep selling until the S&amp;P is back above 7,400.</li>
-      <li><b>Leadership is narrow and specific.</b> AVGO, MU and META kept their gains through the fade, so the selling came from the broad tape: the Dow is red and the Russell is flat. Nvidia, still on track for its first weekly close below its 200-week moving average since Oct 2022 (Yahoo), is up only modestly.</li>
+      <li><b>Correction avoided, barely.</b> The S&amp;P closed at 7,066, ~9.6% below its 7,818.93 record and only ~0.4% above the ~7,037 correction line. The afternoon fade after Waller leaves little room into Monday's Oracle print. Wells Fargo says CTAs keep selling until the S&amp;P is back above 7,400.</li>
+      <li><b>Leadership is narrow and specific.</b> AVGO, MU and META kept their gains through the fade, so the selling came from the broad tape: the Dow closed −0.3% and the Russell −0.2%. Nvidia, still on track for its first weekly close below its 200-week moving average since Oct 2022 (Yahoo), is up only modestly.</li>
       <li><b>Oil rotation:</b> long airlines and transports, short energy. This trade depends on the Iran de-escalation holding and is exposed to any Hormuz headline.</li>
       <li><b>Financials remain the weak spot:</b> eight of the ten largest US banks are in bear markets (GS −31%, BAC −30%, MS −30%, COF −35% from highs), reflecting private-credit and AI-lending exposure.</li>
       <li>Quad witching Dec 18 plus Oracle on Monday: expect large moves in both directions. Friday's VIX drop of ~3 points mostly reverses Thursday's spike rather than signaling a shift in regime.</li>
@@ -530,17 +534,17 @@ document.getElementById('tab-private').innerHTML = `
 document.getElementById('tab-cds').innerHTML = `
   <div class="methodology">
     <div class="mic">ℹ️</div>
-    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from today's equity/VIX rebound, the oil move, cash-bond context and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
+    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from today's closing equity/VIX moves, the oil move, cash-bond context and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Index CDS — Directional Estimates <span class="badge est">EST.</span></h2>
     <table>
-      <tr><th>Index</th><th>Midday (est.)</th><th>Late session (est.)</th><th>Direction / rationale</th></tr>
-      <tr><td class="name">CDX.NA.IG (5Y)</td><td>~72–77bp (est.)</td><td>~73–78bp (est.)</td><td>Gives back part of the morning tightening as equities fade after Waller. Still tighter than Thursday.</td></tr>
-      <tr><td class="name">CDX.NA.HY (5Y)</td><td>~370–395bp (est.)</td><td>~378–400bp (est.)</td><td>High beta to the fade: the Dow is red and the Russell flat. Energy names are a drag.</td></tr>
+      <tr><th>Index</th><th>Midday (est.)</th><th>Close (est.)</th><th>Direction / rationale</th></tr>
+      <tr><td class="name">CDX.NA.IG (5Y)</td><td>~72–77bp (est.)</td><td>~74–78bp (est.)</td><td>Gives back part of the morning tightening as equities fade after Waller. Still tighter than Thursday.</td></tr>
+      <tr><td class="name">CDX.NA.HY (5Y)</td><td>~370–395bp (est.)</td><td>~380–400bp (est.)</td><td>High beta to the fade: the Dow and Russell closed lower. Energy names are a drag.</td></tr>
       <tr><td class="name">Tech / AI-infra CDS basket</td><td>Little changed / sticky (est.)</td><td class="down">Sticky to slightly wider (est.)</td><td>Waller says an AI credit correction is "fine," so there is no policy backstop for leveraged builders. Dell's export-control hit adds to the pressure.</td></tr>
       <tr><td class="name">US bank / broker CDS</td><td>Flat to slightly tighter (est.)</td><td class="down">Slightly wider (est.)</td><td>Waller's "biggest concern" is bank exposure to AI financing. That puts lenders' AI books in focus, and banks remain in bear markets.</td></tr>
-      <tr><td class="name">Energy HY names</td><td>Slightly wider (est.)</td><td class="down">Wider (est.)</td><td>WTI −5.6% to ~$77; XOM/CVX −5%. The war premium unwinds against E&amp;P credit.</td></tr>
+      <tr><td class="name">Energy HY names</td><td>Slightly wider (est.)</td><td class="down">Wider (est.)</td><td>WTI −5.8% to ~$77; XOM/CVX ~−5%. The war premium unwinds against E&amp;P credit.</td></tr>
       <tr><td class="name">Airline credit</td><td>—</td><td class="up">Tighter (est.)</td><td>Jet fuel relief; equities +8–15%.</td></tr>
       <tr><td class="name">iTraxx Crossover</td><td>Wider (est.)</td><td>Wider on the day (est.)</td><td>Europe closed −0.9% to −1.4% before the US rebound.</td></tr>
     </table>
@@ -576,24 +580,23 @@ document.getElementById('tab-outlook').innerHTML = `
     <h2><span class="ic"></span>Catalyst Calendar</h2>
     <table>
       <tr><th>When</th><th>Event</th><th>Why it matters</th></tr>
-      <tr><td>Today 16:00 ET</td><td class="name">Cash close</td><td>A close above ~7,037 keeps the S&amp;P out of a formal correction; ~3% weekly loss</td></tr>
-      <tr><td>Today 15:30 ET</td><td class="name">CFTC positioning</td><td>Measures how far de-grossing went this week</td></tr>
+            <tr><td>Tonight</td><td class="name">CFTC positioning (15:30 ET release)</td><td>Measures how far de-grossing went this week</td></tr>
       <tr><td>Today midnight / Sat</td><td class="name">Senate final CR vote</td><td>Cloture 85–14 done; a short lapse only if the vote slips to Saturday</td></tr>
       <tr><td>Weekend</td><td class="name">Iran / Hormuz headlines</td><td>The airline-vs-energy rotation is exposed</td></tr>
-      <tr><td>Fri Dec 18</td><td class="name">BOJ decision</td><td>Expected hike to 1.5%; USD/JPY ~161 with MoF warning</td></tr>
       <tr><td>Mon Dec 14 (AMC)</td><td class="name">Oracle FQ2 earnings</td><td>Decides AI-credit direction: capex, FCF, financing, OpenAI exposure</td></tr>
       <tr><td>Mon Dec 14</td><td class="name">Cook removal hearing</td><td>Fed-independence risk premium</td></tr>
       <tr><td>Tue Dec 15</td><td class="name">Anthropic lockup expiry</td><td>~303M shares eligible for sale; tests AI private-to-public valuations</td></tr>
       <tr><td>Tue Dec 16</td><td class="name">Retail sales</td><td>Could be delayed by a shutdown</td></tr>
       <tr><td>Thu Dec 17</td><td class="name">Micron earnings</td><td>Today's +7% raises expectations</td></tr>
       <tr><td>Fri Dec 18</td><td class="name">Quarterly options expiry</td><td>Gamma unwind into year-end liquidity</td></tr>
+      <tr><td>Fri Dec 18</td><td class="name">BOJ decision</td><td>Expected hike to 1.5%; USD/JPY ~161 with MoF warning</td></tr>
     </table>
   </div>
   <div class="grid2">
     <div class="card">
       <h2><span class="ic"></span>Bull Case Into Year-End</h2>
       <ul>
-        <li>The correction line held on the first test, and the VIX fell ~12%. Thursday looks like a washout with ~95% of names down.</li>
+        <li>The correction line held on a closing basis, and the VIX fell ~10%. Thursday looks like a washout with ~95% of names down.</li>
         <li>Oil at its lowest since August on real de-escalation signals is a direct disinflation channel for headline CPI.</li>
         <li>AVGO/MU strength shows AI end-demand is intact. The problem is funding for marginal builders, not demand.</li>
         <li>The long end is rallying with equities, which eases the rates pressure on valuations.</li>
@@ -617,7 +620,7 @@ document.getElementById('tab-outlook').innerHTML = `
       <li>The oil rotation (long airlines, short energy) is crowded after a 5–6% move. Size it for Iran headline risk over the weekend.</li>
       <li>Rates: the 10Y range is 4.85–5.05%. Waller made January a live base case ("Dec + Jan ≈ 50bp"), so ~67% odds look low. Lean toward front-end shorts and fade 2Y rallies.</li>
       <li><b>New after Waller:</b> his focus on bank exposure to AI lending is a reason to own bank/broker protection alongside ORCL. Lenders, not just builders, now carry the AI-credit tail.</li>
-      <li>Watch the Senate tonight. Cloture at 85–14 makes a long lapse unlikely, and markets can absorb a short one.</li>
+      <li>Watch the Senate tonight. Cloture at 85–14 makes a long lapse unlikely, and markets can absorb a short one. Bigger weekend risk: Iran/Hormuz headlines against a crowded long-airlines/short-energy position.</li>
     </ul>
   </div>
 `;
