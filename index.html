@@ -1,0 +1,620 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>US Market Intelligence Brief</title>
+<meta name="claude:search" content="A daily hedge-fund-desk style US market intelligence dashboard: dark-themed, tabbed (Overview, Macro, Rates and Fed, Equities, Private Markets, CDS Movers, Themes and Outlook), with a ticker bar, KPI strip, narrative timeline, and credit market estimates. Resembles a Bloomberg terminal brief or an institutional morning note.">
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f1520; --panel:#121927; --panel2:#161f2e;
+    --border:#232e42; --border-light:#2d3a52;
+    --text:#e6edf5; --text-dim:#9aabc2; --text-faint:#5f7191;
+    --red:#ff5a6e; --red-dim:#3a1c24; --green:#3ddc84; --green-dim:#15301f;
+    --amber:#ffb347; --amber-dim:#3a2a14;
+    --blue:#4ea8ff; --blue-dim:#122338;
+    --purple:#b98bf5;
+    --mono: 'SF Mono', 'Consolas', 'Menlo', monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--sans);
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  a{color:var(--blue);}
+
+  /* HEADER */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:linear-gradient(180deg, #0d121c 0%, #0a0e14 100%);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  }
+  .header-top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 22px 10px; flex-wrap:wrap; gap:8px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:7px;
+    background:linear-gradient(135deg, var(--blue), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:16px; color:#06101f;
+  }
+  .brand-text h1{font-size:15.5px; font-weight:700; letter-spacing:0.2px;}
+  .brand-text .sub{font-size:11px; color:var(--text-faint); font-family:var(--mono);}
+  .header-meta{text-align:right; font-size:11.5px; color:var(--text-dim); font-family:var(--mono);}
+  .header-meta .live{color:var(--green); font-weight:700;}
+  .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:5px; box-shadow:0 0 6px var(--green); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+  .banner{
+    background:linear-gradient(90deg, var(--red-dim), #1a1420 60%, var(--bg2));
+    border-top:1px solid #3a1c24; border-bottom:1px solid var(--border);
+    padding:9px 22px; display:flex; align-items:center; gap:10px;
+    font-size:12.5px;
+  }
+  .banner .tag{
+    background:var(--red); color:#1a0a0d; font-weight:800; font-size:10px;
+    padding:2px 7px; border-radius:4px; letter-spacing:0.5px; white-space:nowrap;
+  }
+  .banner .msg{color:#ffd4da; font-weight:500;}
+  .banner .msg b{color:#fff;}
+
+  /* TICKER */
+  .ticker-wrap{
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .ticker-track{
+    display:inline-flex; gap:0; animation:scroll 48s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  .tick{
+    display:inline-flex; align-items:baseline; gap:7px;
+    padding:8px 20px; border-right:1px solid var(--border);
+    font-family:var(--mono); font-size:12.5px;
+  }
+  .tick .lbl{color:var(--text-faint); font-size:11px;}
+  .tick .val{font-weight:700; color:var(--text);}
+  .tick .chg.up{color:var(--green);} .tick .chg.down{color:var(--red);}
+
+  /* NAV */
+  nav{
+    display:flex; gap:2px; padding:0 22px; background:var(--bg);
+    border-bottom:1px solid var(--border); overflow-x:auto;
+  }
+  nav button{
+    background:none; border:none; color:var(--text-dim); font-family:var(--sans);
+    font-size:12.5px; font-weight:600; padding:12px 16px; cursor:pointer;
+    border-bottom:2px solid transparent; white-space:nowrap; transition:all .15s;
+    letter-spacing:0.2px;
+  }
+  nav button:hover{color:var(--text);}
+  nav button.active{color:var(--blue); border-bottom-color:var(--blue);}
+
+  main{max-width:1180px; margin:0 auto; padding:20px 22px 10px;}
+  .tabpanel{display:none; animation:fadein .25s ease;}
+  .tabpanel.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(4px);}to{opacity:1; transform:translateY(0);}}
+
+  /* KPI STRIP */
+  .kpi-strip{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(135px,1fr));
+    gap:10px; margin-bottom:20px;
+  }
+  .kpi{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px;
+  }
+  .kpi .k-lbl{font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;}
+  .kpi .k-val{font-size:19px; font-weight:800; font-family:var(--mono);}
+  .kpi .k-chg{font-size:11.5px; margin-top:3px; font-family:var(--mono); font-weight:600;}
+  .kpi .k-chg.up{color:var(--green);} .kpi .k-chg.down{color:var(--red);} .kpi .k-chg.flat{color:var(--amber);}
+
+  /* SECTION / CARD */
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:18px 20px; margin-bottom:18px;
+  }
+  .card h2{font-size:14px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .card h2 .ic{width:4px; height:16px; background:var(--blue); border-radius:2px; display:inline-block;}
+  .card h3{font-size:12.5px; font-weight:700; color:var(--text-dim); margin:14px 0 8px; text-transform:uppercase; letter-spacing:0.4px;}
+  .card p{color:var(--text-dim); margin-bottom:8px; font-size:13px;}
+  .card ul{margin:0 0 8px 18px; color:var(--text-dim); font-size:13px;}
+  .card li{margin-bottom:5px;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+
+  /* BRIDGE TIMELINE */
+  .bridge{
+    background:var(--panel2); border:1px solid var(--border-light); border-radius:12px;
+    padding:18px 20px; margin-bottom:18px; position:relative;
+  }
+  .bridge h2{font-size:14px; margin-bottom:14px;}
+  .bline{position:relative; padding-left:22px; border-left:2px solid var(--border-light);}
+  .bitem{position:relative; margin-bottom:14px; padding-bottom:2px;}
+  .bitem:last-child{margin-bottom:0;}
+  .bitem::before{
+    content:''; position:absolute; left:-27.5px; top:3px; width:9px; height:9px;
+    border-radius:50%; background:var(--blue); border:2px solid var(--bg);
+  }
+  .bitem.hot::before{background:var(--red);}
+  .bitem .bdate{font-family:var(--mono); font-size:11px; color:var(--text-faint); font-weight:700;}
+  .bitem .btxt{font-size:13px; color:var(--text-dim); margin-top:2px;}
+  .bitem .btxt b{color:var(--text); font-weight:600;}
+
+  /* PULL QUOTE */
+  .pullquote{
+    border-left:3px solid var(--blue); background:var(--blue-dim);
+    padding:16px 20px; margin-bottom:18px; border-radius:0 10px 10px 0;
+  }
+  .pullquote p{font-size:16px; font-style:italic; color:#dce8fa; line-height:1.45; margin-bottom:8px;}
+  .pullquote cite{font-size:11.5px; color:var(--text-faint); font-style:normal; font-family:var(--mono);}
+
+  /* THEMES LIST */
+  .themes{list-style:none; margin:0; counter-reset:theme;}
+  .themes li{
+    counter-increment:theme; position:relative; padding:12px 0 12px 42px;
+    border-bottom:1px solid var(--border);
+  }
+  .themes li:last-child{border-bottom:none;}
+  .themes li::before{
+    content:counter(theme); position:absolute; left:0; top:11px;
+    width:26px; height:26px; border-radius:7px; background:var(--panel2);
+    border:1px solid var(--border-light); color:var(--blue); font-weight:800;
+    font-size:12.5px; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+  }
+  .themes li b{display:block; font-size:13.5px; margin-bottom:3px; color:var(--text);}
+  .themes li span{font-size:12.5px; color:var(--text-dim);}
+
+  /* TABLE */
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th{text-align:left; color:var(--text-faint); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--border-light); text-transform:uppercase; font-size:10.5px; letter-spacing:0.4px;}
+  td{padding:8px 10px; border-bottom:1px solid var(--border); font-family:var(--mono);}
+  td.name{font-family:var(--sans); font-weight:600;}
+  tr:hover td{background:rgba(255,255,255,0.02);}
+  .up{color:var(--green); font-weight:700;} .down{color:var(--red); font-weight:700;}
+
+  .badge{display:inline-block; font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:4px; letter-spacing:0.4px; margin-left:6px; vertical-align:middle;}
+  .badge.est{background:var(--amber-dim); color:var(--amber); border:1px solid #4a3418;}
+  .badge.live{background:var(--green-dim); color:var(--green); border:1px solid #1d4a30;}
+
+  /* METHODOLOGY BOX */
+  .methodology{
+    border:1px solid #1c3a5c; background:var(--blue-dim); border-radius:10px;
+    padding:14px 16px; margin-bottom:18px; font-size:12.5px; color:#bcd6f5;
+    display:flex; gap:10px;
+  }
+  .methodology .mic{font-size:16px; line-height:1;}
+  .methodology b{color:#e3f0ff;}
+
+  .twocol-tags{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0;}
+  .tagchip{background:var(--panel2); border:1px solid var(--border-light); border-radius:20px; padding:4px 11px; font-size:11.5px; color:var(--text-dim); font-family:var(--mono);}
+
+  .footer-note{text-align:center; color:var(--text-faint); font-size:11px; padding:24px 10px 4px; font-family:var(--mono);}
+
+  ::-webkit-scrollbar{height:6px; width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--border-light); border-radius:3px;}
+  nav::-webkit-scrollbar{display:none;}
+</style>
+
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <h1>US Market Intelligence Brief</h1>
+        <div class="sub">DESK EDITION · INSTITUTIONAL DISTRIBUTION</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div><span class="dot"></span><span class="live">PRE-MARKET</span> — Thursday, Dec 10, 2026</div>
+      <div>Data as of ~07:00 PT / 10:00 ET unless noted</div>
+    </div>
+  </div>
+  <div class="banner">
+    <span class="tag">LEAD</span>
+    <span class="msg">Fed hikes 25bp to <b>4.00%–4.25%</b> — second 2026 hike, unanimous vote. Dot plot adds hikes for 2027. Warsh: don't expect a "Fed put." Oracle CDS at record <b>384.9bp</b>; Nvidia discloses internal-control material weaknesses amid Huang probe, CEO testifies on the Hill today.</span>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <nav id="tabNav"></nav>
+</header>
+
+<main>
+
+  <div id="tab-overview" class="tabpanel active"></div>
+  <div id="tab-macro" class="tabpanel"></div>
+  <div id="tab-rates" class="tabpanel"></div>
+  <div id="tab-equities" class="tabpanel"></div>
+  <div id="tab-private" class="tabpanel"></div>
+  <div id="tab-cds" class="tabpanel"></div>
+  <div id="tab-outlook" class="tabpanel"></div>
+
+</main>
+
+<div class="footer-note">
+  US Market Intelligence Brief · Desk edition for internal use · Synthesized from public reporting (Saxo Bank Market Quick Take, HDFC Sky, Bloomberg/BGOV, Stocktwits, Al Jazeera, CBS, Kiplinger, and other cited wires) · Not investment advice · CDS/credit levels outside Oracle are news-based directional estimates, clearly marked (est.)
+</div>
+
+<script>
+// ---------- TICKER DATA ----------
+const tickerData = [
+  {lbl:"S&P 500", val:"7,258.07", chg:"+0.99 (<0.1%)", dir:"up"},
+  {lbl:"DOW", val:"50,735.17", chg:"−3.63 (<0.1%)", dir:"down"},
+  {lbl:"NASDAQ", val:"24,063.38", chg:"+37.28 (+0.16%)", dir:"up"},
+  {lbl:"SOX (Semis)", val:"7,498.20", chg:"+3.6%", dir:"up"},
+  {lbl:"VIX", val:"20.73", chg:"−5.0%", dir:"down"},
+  {lbl:"FED FUNDS", val:"4.00–4.25%", chg:"+25bp", dir:"down"},
+  {lbl:"UST 10Y", val:"4.94%", chg:"−4bp", dir:"up"},
+  {lbl:"UST 30Y", val:"5.32%", chg:"flat", dir:"flat"},
+  {lbl:"2s10s", val:"16bp", chg:"flattest since '24", dir:"down"},
+  {lbl:"WTI CRUDE", val:"$82.10", chg:"", dir:"flat"},
+  {lbl:"BRENT", val:"$90.80", chg:"4th day near $90", dir:"flat"},
+  {lbl:"GOLD", val:"$3,775", chg:"−0.8%", dir:"down"},
+  {lbl:"BITCOIN", val:"$48,896", chg:"−2.96%", dir:"down"},
+  {lbl:"DXY", val:"98.75", chg:"−0.3%", dir:"down"},
+  {lbl:"ORCL 5Y CDS", val:"384.9bp", chg:"record (est. carry)", dir:"down"},
+];
+function renderTicker(){
+  const track = document.getElementById('tickerTrack');
+  const build = () => tickerData.map(t => `
+    <div class="tick">
+      <span class="lbl">${t.lbl}</span>
+      <span class="val">${t.val}</span>
+      ${t.chg ? `<span class="chg ${t.dir==='up'?'up':t.dir==='down'?'down':''}">${t.chg}</span>` : ''}
+    </div>`).join('');
+  track.innerHTML = build() + build();
+}
+
+// ---------- TAB CONTENT ----------
+const tabs = [
+  {id:"overview", label:"Overview"},
+  {id:"macro", label:"Macro / Economy"},
+  {id:"rates", label:"Rates & Fed"},
+  {id:"equities", label:"Equities"},
+  {id:"private", label:"Private Markets"},
+  {id:"cds", label:"CDS Movers"},
+  {id:"outlook", label:"Themes / Outlook"},
+];
+
+function renderNav(){
+  const nav = document.getElementById('tabNav');
+  nav.innerHTML = tabs.map((t,i)=>`<button data-tab="${t.id}" class="${i===0?'active':''}">${t.label}</button>`).join('');
+  nav.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'instant'});
+    });
+  });
+}
+
+// ---------- OVERVIEW ----------
+document.getElementById('tab-overview').innerHTML = `
+  <div class="kpi-strip">
+    <div class="kpi"><div class="k-lbl">Fed Funds Target</div><div class="k-val">4.00–4.25%</div><div class="k-chg down">+25bp, unanimous</div></div>
+    <div class="kpi"><div class="k-lbl">UST 10Y Yield</div><div class="k-val">4.94%</div><div class="k-chg up">−4bp post-FOMC</div></div>
+    <div class="kpi"><div class="k-lbl">2s10s Curve</div><div class="k-val">16bp</div><div class="k-chg down">Flattest since late 2024</div></div>
+    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">20.7</div><div class="k-chg flat">1-day vol &gt; VIX</div></div>
+    <div class="kpi"><div class="k-lbl">Oracle 5Y CDS</div><div class="k-val">384.9bp</div><div class="k-chg down">Record high</div></div>
+    <div class="kpi"><div class="k-lbl">SOX Index</div><div class="k-val">+3.6%</div><div class="k-chg up">Micron +11%, Broadcom AI rev +245%</div></div>
+    <div class="kpi"><div class="k-lbl">Brent Crude</div><div class="k-val">$90.80</div><div class="k-chg flat">4th day near $90</div></div>
+    <div class="kpi"><div class="k-lbl">Bitcoin</div><div class="k-val">$48,896</div><div class="k-chg down">−2.96%, lost $50k</div></div>
+  </div>
+
+  <div class="bridge">
+    <h2><span class="ic"></span>The Bridge — How We Got Here</h2>
+    <div class="bline">
+      <div class="bitem hot"><div class="bdate">FEB 28, 2026</div><div class="btxt">US–Iran war narrative goes active; tanker strikes begin in the Strait of Hormuz, establishing the geopolitical risk premium that has persisted all year.</div></div>
+      <div class="bitem"><div class="bdate">JUN 2026</div><div class="btxt">SpaceX advances plans for a blockbuster IPO, with reported targets ranging from ~$800B to as high as $1.5T — potentially the largest listing on record.</div></div>
+      <div class="bitem"><div class="bdate">SEP 2026</div><div class="btxt">Fed delivers its first 2026 hike under Chair <b>Kevin Warsh</b>, breaking from the prior cutting cycle. AI-capex "validation" earnings season intensifies scrutiny of hyperscaler ROI.</div></div>
+      <div class="bitem"><div class="bdate">OCT 2026</div><div class="btxt">Fed holds. Oracle's AI-debt story starts to bite: S&P cuts Oracle to BBB−, one notch above junk, as data-center lease commitments balloon past $288B.</div></div>
+      <div class="bitem"><div class="bdate">NOV 20, 2026</div><div class="btxt">CDX Investment-Grade spread jumps to 65.5bp intraday — an 8-month high — as a "wobbling AI trade" spurs a broader credit-fear episode across tech-linked names.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 2–6, 2026</div><div class="btxt">Oracle shares crash to a 3-year low, down ~70% from their Sept-2025 peak, after reports that OpenAI's revenue run-rate has stalled near $50B annualized for two straight months. Oracle's 5Y CDS hits a record 384.9bp (implied 5Y default probability ~29%, 10Y ~53%); bond yields on its 2031–2050 paper reach 8.5%–8.9%.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 7, 2026</div><div class="btxt">Nvidia misses its 10-Q filing deadline, disclosing material weaknesses in internal financial controls tied to the ongoing Jensen Huang investigation and alleged export-control violations.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 9, 2026</div><div class="btxt">FOMC hikes 25bp to 4.00%–4.25% — unanimous. Dot plot adds two (possibly three) more hikes for 2027. Warsh explicitly declines to backstop equities: "a stock selloff alone is unlikely to trigger a policy response."</div></div>
+      <div class="bitem"><div class="bdate">TODAY — DEC 10, 2026</div><div class="btxt">Nvidia CEO testifies behind closed doors before the House Intelligence Committee; November CPI due this morning; Melrose Industries jumps ~22% on an $8.8B take-private approach; Iran-war tanker attacks continue unabated.</div></div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>"Markets shouldn't expect the Fed to support share prices... a stock-market selloff alone is unlikely to trigger a policy response. The 'Fed put' is less reliable than it used to be."</p>
+    <cite>— Fed Chair Kevin Warsh, FOMC press conference, Dec 9, 2026 (paraphrased from reported remarks)</cite>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Five Defining Themes</h2>
+    <ol class="themes">
+      <li><b>The "Fed put" era closes.</b><span>Warsh's hawkish dot plot and explicit disavowal of equity-protective policy mark a regime change hedge funds have been pricing defensively into — vol selling into Fed weeks is a riskier trade than it was under the prior reaction function.</span></li>
+      <li><b>AI capex validation cracks at the credit level.</b><span>Oracle's OpenAI-linked debt stack now trades like a stressed high-yield credit — record CDS, ~8.5–9% long bond yields — while OpenAI's own top-line growth stalls, testing the "AI capex is self-funding" thesis directly.</span></li>
+      <li><b>Nvidia's governance crisis migrates from the boardroom to Capitol Hill.</b><span>A delayed 10-Q, disclosed material weaknesses, an active Huang investigation, and alleged export-control violations culminate in closed-door testimony — a name once immune to idiosyncratic risk now carries real single-name tail risk.</span></li>
+      <li><b>The long end stays structurally stressed.</b><span>10Y/30Y yields remain elevated with the curve near its flattest since 2024, a scar tissue left by the failed Treasury buyback intervention earlier this year and reinforced by a fresh 2027 hiking path.</span></li>
+      <li><b>Geopolitical risk premium is now a permanent fixture, not an event.</b><span>Ten-plus months into the Iran war, tanker attacks no longer move oil on surprise — but they keep a geopolitical floor under Brent even as ample supply data argues for lower prices.</span></li>
+    </ol>
+  </div>
+`;
+
+// ---------- MACRO ----------
+document.getElementById('tab-macro').innerHTML = `
+  <div class="card">
+    <h2><span class="ic"></span>Today's Data Calendar (ET)</h2>
+    <table>
+      <tr><th>Time</th><th>Release</th><th>Status</th></tr>
+      <tr><td>8:30 AM</td><td class="name">November CPI (headline &amp; core)</td><td><span class="badge est">DUE TODAY</span></td></tr>
+      <tr><td>8:30 AM</td><td class="name">Weekly initial jobless claims</td><td><span class="badge est">DUE TODAY</span></td></tr>
+      <tr><td>1:00 PM</td><td class="name">$22B 30-Year Treasury bond reopening</td><td><span class="badge est">DUE TODAY</span></td></tr>
+      <tr><td>2:00 PM</td><td class="name">Nvidia CEO closed-door testimony, House Intelligence Cmte</td><td><span class="badge est">TODAY</span></td></tr>
+    </table>
+    <p style="margin-top:10px;">Consensus guidance into the print leans on the October read: headline CPI +0.4% m/m (above forecast), core +0.3% m/m. A hotter November print, on top of Tuesday's hawkish dot plot, would harden the case for a January hike; a cooler one gives Warsh's "data-dependent, not pre-committed" framing room to breathe.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2><span class="ic"></span>US Data Points</h2>
+      <ul>
+        <li><b>Existing home sales (Nov):</b> −6.2% m/m to 3.49M units — the weakest pace since July 2010, underscoring the lagged bite of higher-for-longer mortgage rates.</li>
+        <li><b>October CPI</b> (last confirmed print): +0.4% m/m headline, core +0.3% m/m — both running hotter than the Fed would like heading into the hike.</li>
+        <li>Housing and goods-side softness is increasingly the counter-narrative to "inflation still too high" — a tension Warsh flagged directly in his press conference.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="ic"></span>Global Data Points</h2>
+      <ul>
+        <li><b>Bank of Canada</b> hiked 25bp to 2.75% and signaled further hikes are unlikely — a divergent, more dovish-terminal path than the Fed's.</li>
+        <li><b>Japan wholesale inflation</b> printed 7.7%, above forecasts, keeping BOJ normalization pressure alive.</li>
+        <li><b>Germany's October trade surplus</b> narrowed to €11.9B, its smallest since Dec 2022, as exports fell 2.1% — a soft data point for European industrials.</li>
+        <li><b>SNB</b> decided today (hold at 0% expected); UK's FTSE 100 hit a record high overnight on M&amp;A and bank strength ahead of next week's ECB meeting.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Geopolitics Moving Markets</h2>
+    <p>The US–Iran war, active since late February, remains the standing geopolitical risk premium under the oil complex. Reporting this week (Al Jazeera, CBS) describes attacks in and around the Strait of Hormuz intensifying again, with Tehran threatening regional energy-hub targets if struck further, even as Gulf states, Turkey, Pakistan and Egypt continue pushing for diplomacy. Brent has held near $90 for four straight sessions — ample-supply data (EIA crude stocks +2.4M bbl) is offsetting, not eliminating, the war premium.</p>
+    <div class="twocol-tags">
+      <span class="tagchip">Strait of Hormuz</span>
+      <span class="tagchip">Tanker strikes ongoing</span>
+      <span class="tagchip">Gulf-state diplomacy push</span>
+      <span class="tagchip">Brent ~$90, 4th day</span>
+    </div>
+  </div>
+`;
+
+// ---------- RATES & FED ----------
+document.getElementById('tab-rates').innerHTML = `
+  <div class="card">
+    <h2><span class="ic"></span>FOMC Decision — December 9, 2026</h2>
+    <div class="grid2">
+      <div>
+        <h3>The Decision</h3>
+        <ul>
+          <li>Fed funds target raised <b style="color:var(--text)">25bp to 4.00%–4.25%</b> — unanimous vote.</li>
+          <li>Second hike of 2026, following a September hike and an October hold.</li>
+          <li>Dot plot: median path now shows <b style="color:var(--text)">two more hikes in 2027</b> (8 of 18 officials project three); September's dot plot had signaled a hold through 2027.</li>
+          <li>Longer-run neutral rate estimate raised to <b style="color:var(--text)">3.4%</b> from 3.2%.</li>
+          <li>Committee raised both its 2027 inflation and growth forecasts.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Warsh's Framing</h3>
+        <ul>
+          <li>"We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed."</li>
+          <li>Cited dollar strength as a factor that has already tightened financial conditions.</li>
+          <li>Not "terribly focused on the equity markets per se" when setting policy; says a selloff alone won't trigger a policy response.</li>
+          <li>Said he did not receive outreach from the Trump administration urging cuts.</li>
+          <li>Flagged changes to the 2027 communications regime (possibly fewer or restructured press conferences), to be pre-announced.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2><span class="ic"></span>Yield Curve</h2>
+      <table>
+        <tr><th>Tenor</th><th>Yield</th><th>Move</th></tr>
+        <tr><td class="name">2-Year</td><td>4.79%</td><td>—</td></tr>
+        <tr><td class="name">5-Year</td><td>4.85%</td><td>—</td></tr>
+        <tr><td class="name">10-Year</td><td>4.94%</td><td class="up">−4bp</td></tr>
+        <tr><td class="name">30-Year</td><td>5.32%</td><td>—</td></tr>
+      </table>
+      <p style="margin-top:10px;">2s10s slope at <b style="color:var(--text)">16bp</b> — the flattest since late 2024. Yields spiked then reversed intraday as markets read Warsh's press conference as less hawkish than the written statement/dot plot. The long end remains the legacy stress point of the year: both 10Y and 30Y traded above 5% for extended stretches following the failed Treasury buyback intervention.</p>
+    </div>
+    <div class="card">
+      <h2><span class="ic"></span>Rates Trading Context</h2>
+      <ul>
+        <li>$22B 30-year bond reopening today tests demand at current levels — a cleaner read on foreign/domestic appetite than the FOMC-day price action.</li>
+        <li>Futures-implied odds (pre-meeting) had priced a 67% chance of a further move to 4.25%–4.50% by end of January.</li>
+        <li>Sell-side views diverge: some (Nomura) see hikes continuing into Q1 2027 with March as base case; others (Johnson Investment Counsel) caution the hawkish dots are "not a predetermined path" and could bend on weak labor data or market stress.</li>
+        <li>One house (Infrastructure Capital) still models a January hike followed by two cuts later in 2027 on lower energy prices — a genuine two-sided debate into year-end.</li>
+      </ul>
+    </div>
+  </div>
+`;
+
+// ---------- EQUITIES ----------
+document.getElementById('tab-equities').innerHTML = `
+  <div class="card">
+    <h2><span class="ic"></span>Index Levels — Close, Dec 9, 2026</h2>
+    <table>
+      <tr><th>Index</th><th>Close</th><th>Change</th></tr>
+      <tr><td class="name">Dow Jones Industrial Avg</td><td>50,735.17</td><td>−3.63 (&lt;0.1%)</td></tr>
+      <tr><td class="name">S&amp;P 500</td><td>7,258.07</td><td class="up">+0.99 (&lt;0.1%)</td></tr>
+      <tr><td class="name">Nasdaq Composite</td><td>24,063.38</td><td class="up">+37.28 (+0.16%)</td></tr>
+      <tr><td class="name">Nasdaq 100</td><td>—</td><td class="up">+0.6%</td></tr>
+      <tr><td class="name">Russell 2000</td><td>2,734.85</td><td class="up">+0.7%</td></tr>
+      <tr><td class="name">Philadelphia Semiconductor (SOX)</td><td>7,498.20</td><td class="up">+3.6%</td></tr>
+      <tr><td class="name">S&amp;P SmallCap 600</td><td>1,274.18</td><td class="down">−0.82%</td></tr>
+      <tr><td class="name">VIX</td><td>17.53 → 20.73</td><td>+6.8% then −5.0% (Thu AM)</td></tr>
+    </table>
+    <p style="margin-top:10px;">The S&amp;P briefly fell as much as 1.4% in the minutes after the 2:00pm ET decision before recovering nearly all of the move by the close — a classic "sell the statement, buy the press conference" pattern once Warsh's tone read softer than the dots.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2><span class="ic"></span>Sector Performance (S&amp;P 500)</h2>
+      <table>
+        <tr><th>Sector</th><th>Move</th></tr>
+        <tr><td class="name">Information Technology</td><td class="up">+1.2%</td></tr>
+        <tr><td class="name">Materials</td><td class="up">+0.3%</td></tr>
+        <tr><td class="name">Health Care</td><td class="up">+0.2%</td></tr>
+        <tr><td class="name">Consumer Staples</td><td class="up">+0.1%</td></tr>
+        <tr><td class="name">Industrials</td><td class="up">+0.1%</td></tr>
+        <tr><td class="name">Energy</td><td class="down">−0.2%</td></tr>
+        <tr><td class="name">Financials</td><td class="down">−0.3%</td></tr>
+        <tr><td class="name">Consumer Discretionary</td><td class="down">−0.4%</td></tr>
+        <tr><td class="name">Real Estate</td><td class="down">−0.5%</td></tr>
+        <tr><td class="name">Utilities</td><td class="down">−0.8%</td></tr>
+        <tr><td class="name">Communication Services</td><td class="down">−0.9%</td></tr>
+      </table>
+      <p style="margin-top:8px;">Regional/community bank ETFs (KBE, KRE) each fell &gt;1% — rate-sensitive financials led decliners alongside duration-sensitive real estate and utilities.</p>
+    </div>
+    <div class="card">
+      <h2><span class="ic"></span>Single-Stock Movers</h2>
+      <table>
+        <tr><th>Name</th><th>Move</th><th>Driver</th></tr>
+        <tr><td class="name">Micron (MU)</td><td class="up">+11.1%</td><td>Buyback restrictions expired</td></tr>
+        <tr><td class="name">Synopsys (SNPS)</td><td class="up">+8.9%</td><td>—</td></tr>
+        <tr><td class="name">Western Digital (WDC)</td><td class="up">+5.8%</td><td>—</td></tr>
+        <tr><td class="name">Arm (ARM)</td><td class="up">+5.5%</td><td>—</td></tr>
+        <tr><td class="name">Marvell (MRVL)</td><td class="up">+5.4%</td><td>—</td></tr>
+        <tr><td class="name">Broadcom (AVGO)</td><td class="up">AH gainer</td><td>AI chip revenue +245% y/y</td></tr>
+        <tr><td class="name">AMD</td><td class="up">+3.9%</td><td>—</td></tr>
+        <tr><td class="name">Intel (INTC)</td><td class="up">+3.5%</td><td>—</td></tr>
+        <tr><td class="name">Adobe (ADBE)</td><td class="down">−11.9%</td><td>Weak guidance</td></tr>
+        <tr><td class="name">CrowdStrike (CRWD)</td><td class="down">−4.2%</td><td>—</td></tr>
+        <tr><td class="name">Fortinet (FTNT)</td><td class="down">−4.7%</td><td>—</td></tr>
+        <tr><td class="name">Tesla (TSLA)</td><td class="down">−4.0%</td><td>—</td></tr>
+        <tr><td class="name">Microsoft (MSFT)</td><td class="down">−4.0%</td><td>Cybersecurity concerns, EU cloud ruling</td></tr>
+        <tr><td class="name">Palo Alto Networks (PANW)</td><td class="down">−3.2%</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Nvidia — Governance &amp; Regulatory Overhang</h2>
+    <ul>
+      <li>Missed its 10-Q filing deadline; disclosed <b style="color:var(--text)">material weaknesses in internal financial controls</b>, tied to the ongoing Jensen Huang investigation.</li>
+      <li>Faces possible fines over alleged violations of US export controls on restricted chip shipments to Taiwan; SEC and DOJ reportedly investigating.</li>
+      <li>Huang's salary cut to $1; a separate executive is reportedly under scrutiny for allegedly smuggling Nvidia chips into China.</li>
+      <li>CEO testifies today in a closed-door session before the House Intelligence Committee.</li>
+      <li>Despite the overhang, semis broadly rallied on Broadcom's AI-revenue beat — the market is currently separating Nvidia-specific governance risk from the sector's AI-demand thesis, a separation worth watching for signs of strain.</li>
+    </ul>
+  </div>
+`;
+
+// ---------- PRIVATE MARKETS ----------
+document.getElementById('tab-private').innerHTML = `
+  <div class="card">
+    <h2><span class="ic"></span>M&amp;A / Take-Private Activity</h2>
+    <ul>
+      <li><b style="color:var(--text)">Melrose Industries</b> (LSE) jumped ~22% on an <b style="color:var(--text)">£8.8B take-private approach from Advent International and Bain Capital</b> — the latest in a run of UK industrial/aerospace names drawing sponsor interest. Peers Safran (+3.6%) and MTU Aero Engines (+4.3%) rose in sympathy.</li>
+      <li>European aerospace &amp; defense led regional equity gains overnight (Stoxx 600 +0.4%, DAX +0.8%, CAC 40 +0.8%), with UK banks firm ahead of next week's ECB meeting.</li>
+      <li>Oracle's Nov 2 note sale — $10B across the curve, including a 2031 tranche pricing with a 7.450% coupon — stands as the cycle's live test case for primary issuance appetite from AI-capex-heavy, credit-stressed issuers; spreads on that new paper have already blown out alongside the CDS move.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>SpaceX IPO Watch</h2>
+    <p>SpaceX's path to a public listing remains one of the largest private-markets stories in motion, with reporting continuing to point to a 2026 process and valuation targets that have ranged as high as <b style="color:var(--text)">~$1.5T</b> — which would make it the largest listing on record, eclipsing Saudi Aramco. Positioning in the space-adjacent complex continues to react to incremental IPO-timeline headlines; no listing date has been confirmed as of this writing.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Private Credit &amp; Capital Markets Read-Through</h2>
+    <p>The Oracle episode is the cleanest live stress-test yet of "AI capex is self-funding via debt": record CDS levels, high-single-digit secondary bond yields, and a rating one notch above junk, all before a single dollar of OpenAI's committed $300B cloud contract has meaningfully shown up in Oracle's reported cash flow. Desks running CLO and private-credit books with tech/data-center exposure should treat Oracle's complex as the forward indicator for how spread markets will price the next hyperscaler name to show a capex/cash-flow gap, rather than as an idiosyncratic one-off.</p>
+  </div>
+`;
+
+// ---------- CDS MOVERS ----------
+document.getElementById('tab-cds').innerHTML = `
+  <div class="methodology">
+    <div class="mic">ℹ️</div>
+    <div><b>Methodology note:</b> This edition uses publicly available news-based data for credit markets. Index-level CDX spread levels below are qualitative, directional estimates built from reported moves in the underlying credit-fear narrative, not a live DTCC feed — they are suffixed <b>(est.)</b> throughout. The Oracle single-name CDS level is sourced to reported LSEG/Tradeweb data points and is marked accordingly. No DTCC CDS data file was attached to this run; if one is supplied to a future edition, this tab will switch to live index pricing.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Single-Name: Oracle (ORCL) <span class="badge live">SOURCED</span></h2>
+    <table>
+      <tr><th>Metric</th><th>Level</th><th>Context</th></tr>
+      <tr><td class="name">5Y CDS spread</td><td class="down">384.9bp</td><td>Record high (Dec 2), up from 292bp on Nov 2</td></tr>
+      <tr><td class="name">Implied 5Y default probability</td><td>~29%</td><td>Per WSJ/LSEG-cited figures</td></tr>
+      <tr><td class="name">Implied 10Y default probability</td><td>~53%</td><td>Per WSJ/LSEG-cited figures</td></tr>
+      <tr><td class="name">2031 bond yield</td><td>~8.47–8.5%</td><td>Record, per Tradeweb</td></tr>
+      <tr><td class="name">2036 bond yield</td><td>~8.91%</td><td>—</td></tr>
+      <tr><td class="name">2050 bond yield</td><td>~8.73%</td><td>—</td></tr>
+      <tr><td class="name">S&amp;P rating</td><td>BBB−</td><td>One notch above junk, cut in July</td></tr>
+    </table>
+    <p style="margin-top:8px;">Outstanding debt reported at $125.3B with ~$288B of lease commitments, the bulk tied to data-center buildout. No default or rating action has been reported alongside this move — this is a market-pricing event, not a credit event, as of this writing.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Index-Level Estimates <span class="badge est">EST.</span></h2>
+    <table>
+      <tr><th>Index</th><th>Last Confirmed</th><th>Today's Directional Estimate</th></tr>
+      <tr><td class="name">CDX.NA.IG (5Y)</td><td>65.5bp intraday, Nov 20 (8-month high)</td><td class="down">~68–74bp (est.)</td></tr>
+      <tr><td class="name">CDX.NA.HY (5Y)</td><td>Moved opposite IG on Nov 20 (widened)</td><td class="down">~345–365bp (est.)</td></tr>
+      <tr><td class="name">Big Tech / hyperscaler CDS basket</td><td>"Cost of protecting debt of biggest tech firms jumped," Nov 20</td><td class="down">Modestly wider (est.), tracking Oracle-driven AI-credit contagion fears</td></tr>
+    </table>
+    <p style="margin-top:8px;">Directional bias: wider (risk-off) across IG and HY tech-linked names, driven by (1) the Oracle/OpenAI revenue-growth scare, (2) Nvidia's governance/control disclosures, and (3) a more hawkish 2027 Fed path that raises the discount rate on long-duration AI capex. Partially offsetting: strong AI-chip demand prints (Broadcom) and a post-press-conference equity recovery suggest the move is more idiosyncratic (Oracle, Nvidia) than systemic — IG cash spreads overall remain historically tight by the CME's own characterization ("remarkably narrow").</p>
+  </div>
+`;
+
+// ---------- THEMES / OUTLOOK ----------
+document.getElementById('tab-outlook').innerHTML = `
+  <div class="card">
+    <h2><span class="ic"></span>Forward Catalysts</h2>
+    <table>
+      <tr><th>Date</th><th>Event</th><th>Why It Matters</th></tr>
+      <tr><td>Dec 10 (today)</td><td class="name">November CPI, jobless claims</td><td>Hot print + hawkish dots = pressure toward Jan hike; cool print gives Warsh room</td></tr>
+      <tr><td>Dec 10 (today)</td><td class="name">Nvidia CEO closed-door Hill testimony</td><td>Headline/export-control risk for the single most important AI-capex name</td></tr>
+      <tr><td>Dec 14</td><td class="name">Oracle Q2 earnings</td><td>Consensus: revenue +33% to $21.33B, adj. EPS −16% to $1.89 — first real read against the credit-market panic</td></tr>
+      <tr><td>Mid-Dec</td><td class="name">ECB meeting</td><td>European banks already firming into it; watch for policy divergence vs. the Fed's new hawkish path</td></tr>
+      <tr><td>Late Jan 2027</td><td class="name">Next FOMC meeting</td><td>Futures (pre-meeting) priced 67% odds of a further hike to 4.25–4.50% by then</td></tr>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2><span class="ic"></span>Bull Case Into Year-End</h2>
+      <ul>
+        <li>Equities shrugged off the FOMC statement by the close — vol-adjusted resilience intact.</li>
+        <li>AI-chip demand fundamentals (Broadcom +245% AI revenue) remain genuinely strong, separable from Oracle/Nvidia idiosyncratic stress.</li>
+        <li>Long-end yields reversed lower post-press-conference, suggesting bond markets aren't yet pricing a runaway hiking cycle.</li>
+        <li>IG credit spreads remain tight by historical standards despite the recent widening.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2><span class="ic"></span>Bear Case Into Year-End</h2>
+      <ul>
+        <li>The "Fed put" being explicitly disavowed removes a key equity tail-risk hedge heading into a historically thin year-end liquidity window.</li>
+        <li>Oracle's CDS/bond stress is a live test of whether AI capex debt can be refinanced on reasonable terms — a failed Dec 14 print would be a systemic read-through, not idiosyncratic.</li>
+        <li>Nvidia's governance overhang (material weakness, export-control probe, Hill testimony) adds single-name tail risk to the most crowded long in most portfolios.</li>
+        <li>Geopolitical risk premium (Iran war, now 10+ months old) plus a flattening 2s10s curve are both classic late-cycle signals.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"></span>Desk Takeaways</h2>
+    <ul>
+      <li>Treat Oracle's Dec 14 print as a binary, market-moving event for the AI-credit thesis broadly — not just an Oracle name-specific risk.</li>
+      <li>Nvidia single-name options skew likely to stay elevated into the resolution of its control/export-control issues; consider this separately from sector beta.</li>
+      <li>Curve flattening + hawkish dots argues for caution on steepener trades into January; 2s10s at 16bp leaves little room before inversion risk re-enters the conversation.</li>
+      <li>Geopolitical premium in Brent is now structural — model it as a floor, not an event risk, until there's a credible ceasefire signal.</li>
+    </ul>
+  </div>
+`;
+
+renderTicker();
+renderNav();
+</script>
+
+
+</body></html>
