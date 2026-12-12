@@ -216,13 +216,13 @@
       </div>
     </div>
     <div class="header-meta">
-      <div><span class="dot"></span><span class="live">EVENING EDITION</span> — Friday, Dec 11, 2026</div>
-      <div>Final closes and weekly scorecard (AP/Yahoo, Company Chronicle, Vista) · as of ~17:30 ET · replaces the 16:15 ET closing edition</div>
+      <div><span class="dot" style="background:var(--amber);box-shadow:0 0 6px var(--amber)"></span><span class="live" style="color:var(--amber)">WEEKEND EDITION</span> — Saturday, Dec 12, 2026</div>
+      <div>US markets closed · levels are Friday Dec 11 finals · overnight news as of ~03:15 ET Sat</div>
     </div>
   </div>
   <div class="banner">
-    <span class="tag">LEAD</span>
-    <span class="msg"><b>Week in the books: S&amp;P −3.2%, Dow −3.5%, Nasdaq −2.5%, Russell −4.6%.</b> Friday closed mixed (S&amp;P <b>+0.28% to 7,066.17</b>, ~0.4% above the ~7,037 correction line) as chips (SOX <b>+4.2%</b>) offset a post-Waller fade. <b>WTI −6% to ~$77</b>; 10Y <b>4.88%</b>. <b>Shutdown risk is live tonight:</b> Senate cloture passed 85–14, but no final-passage vote had been reported this evening, with Sen. Rick Scott withholding consent over daylight saving time. A brief weekend lapse is possible. <b>Oracle reports Monday.</b></span>
+    <span class="tag">WEEKEND</span>
+    <span class="msg"><b>Shutdown averted:</b> the Senate passed the stopgap (funding most agencies through <b>Mar 19</b>) hours before Friday's midnight deadline, after Sen. Rick Scott dropped his daylight-saving hold once Thune promised a vote (AP). Trump is expected to sign it. Markets are closed; the S&amp;P sits at <b>7,066</b>, ~0.4% above the correction line, after a <b>−3.2% week</b>. The next test is <b>Oracle on Monday after the close</b>. Options price a <b>~15–16% move</b>, and reports say ORCL 5Y CDS has traded <b>above 400bp</b>.</span>
   </div>
   <div class="ticker-wrap">
     <div class="ticker-track" id="tickerTrack"></div>
@@ -241,7 +241,7 @@
 </main>
 
 <div class="footer-note">
-  US Market Intelligence Brief · Evening edition · Synthesized from public reporting (AP via Yahoo Finance, The Company Chronicle, Vista Partners, Political.org, CNBC, Reuters via Yahoo, TipRanks closing wrap, Newsquawk via StockNow, The Library, TheStreet, GovExec, Heritage Review, Express Gazette, Wisevoter, SquawkNews, Roic.ai, and earlier-cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Single-stock moves marked "~" are approximate.
+  US Market Intelligence Brief · Weekend edition, Sat Dec 12, 2026 (markets closed; levels are Fri Dec 11 finals) · Weekend updates: AP via Yahoo (Senate CR), TipRanks and TradingKey (Oracle preview), ISW/CTP via Mezha, Trend, Insurance Journal/Bloomberg (Iran/Gulf) · Synthesized from public reporting (AP via Yahoo Finance, The Company Chronicle, Vista Partners, Political.org, CNBC, Reuters via Yahoo, TipRanks closing wrap, Newsquawk via StockNow, The Library, TheStreet, GovExec, Heritage Review, Express Gazette, Wisevoter, SquawkNews, Roic.ai, and earlier-cited wires) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Single-stock moves marked "~" are approximate.
 </div>
 
 <script>
@@ -272,7 +272,8 @@ const tickerData = [
   {lbl:"CVX", val:"", chg:"−5.5%", dir:"down"},
   {lbl:"XOM", val:"", chg:"−5.3%", dir:"down"},
   {lbl:"DELL", val:"", chg:"~−9%", dir:"down"},
-  {lbl:"ORCL 5Y CDS", val:"384.9bp", chg:"record Dec 4", dir:"down"},
+  {lbl:"ORCL 5Y CDS", val:">400bp", chg:"FT, Dec 7", dir:"down"},
+  {lbl:"ORCL IMPLIED MOVE", val:"~15–16%", chg:"largest since 2011", dir:"flat"},
 ];
 function renderTicker(){
   const track = document.getElementById('tickerTrack');
@@ -320,11 +321,23 @@ document.getElementById('tab-overview').innerHTML = `
     <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">4.88%</div><div class="k-chg up">−4.6bp</div></div>
     <div class="kpi"><div class="k-lbl">WTI</div><div class="k-val">~$77.0</div><div class="k-chg up">−6.0% · lowest since Aug</div></div>
     <div class="kpi"><div class="k-lbl">Cushion to −10%</div><div class="k-val">~0.4%</div><div class="k-chg flat">correction line ~7,037</div></div>
-    <div class="kpi"><div class="k-lbl">Shutdown</div><div class="k-val">Midnight</div><div class="k-chg down">final vote unconfirmed</div></div>
+    <div class="kpi"><div class="k-lbl">Shutdown</div><div class="k-val">Averted</div><div class="k-chg up">CR to Mar 19</div></div>
+    <div class="kpi"><div class="k-lbl">ORCL implied move</div><div class="k-val">~15–16%</div><div class="k-chg flat">Mon AMC</div></div>
+  </div>
+
+  <div class="card" style="border-color:#4a3418">
+    <h2><span class="ic" style="background:var(--amber)"></span>Weekend Update (Sat Dec 12, ~03:15 ET): reduced-content edition</h2>
+    <p>US markets are closed. All levels on this page are <b>Friday Dec 11 finals</b>. Four things changed overnight:</p>
+    <ul>
+      <li><b>Shutdown averted.</b> AP (02:02 UTC Sat) reports that the Senate passed the House stopgap "just hours before a midnight deadline." It funds most agencies through <b>March 19</b>, with full-year funding for VA, military construction and the legislative branch. Sen. Rick Scott lifted his hold after Thune promised a vote on permanent daylight saving time, and after Trump posted that he didn't want anything to distract the Senate from keeping the government open. The bill goes to Trump, who has said he will sign it. <b>Read:</b> the Dec 16 retail-sales release and the rest of next week's data calendar should go ahead as scheduled. The tail risk we flagged last night is gone.</li>
+      <li><b>Oracle setup sharpens.</b> Consensus is adjusted EPS of <b>$1.89</b> (−16% y/y) on revenue of <b>$21.32B</b> (+32%). The options-implied move is <b>~15–16%</b>, the largest since 2011, against a median realized move of 8.9% (TipRanks; TradingKey citing Cboe LiveVol). Thursday's close was $96.76, near the $92.27 52-week low. Remaining performance obligations are $664B, and last quarter's FCF was −$5B. Reports say ORCL 5Y CDS traded <b>above 400bp</b> on Dec 7 (FT), and protection now costs more than the average junk-bond yield (Bloomberg data via TradingKey).</li>
+      <li><b>Iran / Gulf.</b> No major US–Iran escalation has been reported since Friday's close. Wire headlines Dec 11 reported that a tanker struck a sea mine in Hormuz and that Iran claimed to have captured a US drone. The Houthis issued evacuation warnings for Riyadh's financial district and Jeddah Port after Saudi strikes on Hudaydah (ISW/CTP via Mezha). Inside Iran, an energy crisis is deepening: Dec 12 was declared a national non-working day to cut energy use 20%, and student protests spread to at least 7 universities. JMIC lifted its Gulf of Oman threat level to "substantial" after six vessel attacks in two weeks. <b>Read:</b> Friday's long-airlines/short-energy rotation carries weekend gap risk, but nothing so far reverses Friday's −6% oil move.</li>
+      <li><b>Weekend focus:</b> Monday's Oracle print plus the Cook hearing, then Tuesday's Anthropic lockup. Friday's −3.2% week leaves little cushion above the 7,037 correction level.</li>
+    </ul>
   </div>
 
   <div class="card">
-    <h2><span class="ic"></span>The Session in One Paragraph</h2>
+    <h2><span class="ic"></span>Friday's Session in One Paragraph (carried from Friday evening edition)</h2>
     <p><b>Evening update — the weekly scorecard.</b> The final AP tallies put the week at <b>S&amp;P −3.2%, Dow −3.5%, Nasdaq −2.5% and Russell 2000 −4.6%</b>, the second straight weekly loss. Year to date the S&amp;P is now only <b>+3.2%</b> (Dow +1.9%, Nasdaq +1.5%, Russell +6.6%). Friday's lift came from semis: the <b>PHLX SOX rose 4.24% to 9,167.84</b> (−2.1% on the week), led by Broadcom (+8.7% to $350.80) and Micron (+6.6%). Utilities (−2.5%) and energy (XLE −4.8%) were the worst sectors. <b>Still open tonight:</b> the stopgap's final Senate vote. Cloture passed 85–14, but no final-passage vote had been reported this evening. Sen. Rick Scott is withholding consent to speed it up until he gets a vote on permanent daylight saving time ("I'm not giving my consent to anything until I get my vote"). Without consent, Senate rules put the vote on Saturday, after funding lapses at 12:01 a.m.</p>
     <p><b>A mixed close.</b> The S&amp;P 500 finished <b>+0.28% at 7,066.17</b>. It was up 1.1% at 11:30 ET and +0.9% at 1:45 ET before giving back most of the gain after Waller spoke. The Dow closed <b>−0.31% at 48,993.88</b>, its second red day. The Nasdaq held <b>+1.09%</b> on AI hardware and Meta, and the Russell 2000 slipped 0.26% to 2,646.16. The S&amp;P closed only ~0.4% above the ~7,037 level that would mark a 10% correction from its 7,818.93 record.</p>
     <p><b>Why it faded.</b> At 2 p.m. ET Governor Waller said the Fed can "do a few" hikes and "may have to do more." He called a correction in AI equities or corporate bonds "fine" and said bank exposure to AI financing is his "biggest concern." Money markets (via Newsquawk) still price only about two 25bp hikes in 2027, down from two to three earlier in the week, because the <b>oil drop</b> is pulling breakevens lower. That bond rally (10Y −4.6bp to 4.88%, bull-flattening) is why the S&amp;P stayed positive. <b>Winners</b> at the close: Broadcom (+8.7%), Micron (+6.6%), Meta (~+5%, JPMorgan top pick), Anthropic (ANT, +4%), airlines (UAL +10.8%, AAL +9%, JETS +7.2%) and Nvidia (+1.6% to $127.53 after a 52-week low of $123.88). <b>Losers</b>: Dell (~−9%), Chevron (−5.5%), Exxon (−5.3%), Salesforce, Alphabet and MicroStrategy.</p>
@@ -342,7 +355,8 @@ document.getElementById('tab-overview').innerHTML = `
       <div class="bitem"><div class="bdate">DEC 11 (FRI) MIDDAY</div><div class="btxt">The US <b>halts the global sell-off</b>: S&amp;P +1.1% at its high; WTI −5.6% on the House Iran vote and new Israeli PM. Goolsbee and Barkin stay hawkish. Senate advances the CR 85–14.</div></div>
       <div class="bitem"><div class="bdate">DEC 11 (FRI) 14:00 ET</div><div class="btxt"><b>Waller</b>: an AI correction is "fine"; bank exposure to AI financing is his "biggest concern"; "do a few" hikes, maybe more. The rally fades.</div></div>
       <div class="bitem"><div class="bdate">DEC 11 (FRI) CLOSE</div><div class="btxt">The S&amp;P closes <b>+0.28% at 7,066</b>, ~0.4% above the correction line. The Dow closes −0.32%, the Nasdaq +1.09%. It is a <b>second straight weekly loss</b>, ~3% for the S&amp;P and Dow. WTI ends at $77, about −7% on the week.</div></div>
-      <div class="bitem hot"><div class="bdate">DEC 11 (FRI) EVENING — THIS EDITION</div><div class="btxt">Weekly damage confirmed: <b>S&amp;P −3.2%, Dow −3.5%, Russell −4.6%</b>; S&amp;P YTD gain cut to +3.2%. The Senate final CR vote is <b>stalled on Rick Scott's DST demand</b>, so a short weekend lapse is possible.</div></div>
+      <div class="bitem"><div class="bdate">DEC 11 (FRI) EVENING</div><div class="btxt">Weekly damage confirmed: <b>S&amp;P −3.2%, Dow −3.5%, Russell −4.6%</b>; S&amp;P YTD gain cut to +3.2%. Senate final CR vote stalls on Rick Scott's DST demand.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 11–12 (LATE FRI / SAT) — THIS EDITION</div><div class="btxt"><b>Senate passes the stopgap before midnight</b> after Scott wins a DST vote promise. Shutdown averted, funding through Mar 19, and the data calendar is intact. Oracle options price a ~15–16% move into Monday.</div></div>
       <div class="bitem"><div class="bdate">NEXT WEEK</div><div class="btxt"><b>Oracle earnings Mon Dec 14 (after close)</b> · Cook hearing Dec 14 · Anthropic lockup expiry Dec 15 · Retail sales Dec 16 · Micron Dec 17 · Quad witching Dec 18.</div></div>
     </div>
   </div>
@@ -359,7 +373,7 @@ document.getElementById('tab-overview').innerHTML = `
       <li><b>No Fed put, now on the record</b><span>Goolsbee ("more aggressiveness"), Barkin (not a "financial-conditions guy") and now Waller ("a correction in AI… is fine") together are as explicit as Fed rejection of a put gets. Waller moved the risk focus from AI equities to <b>bank balance sheets</b>, which supports keeping bank CDS hedges.</span></li>
       <li><b>The war premium unwinds</b><span>The House war-powers vote and a new Israeli PM bring WTI to its lowest since August. This is disinflationary for headline CPI and supportive for airlines, but energy equities and HY energy credit lose their support.</span></li>
       <li><b>Oracle is the systemic test</b><span>Record CDS, 8%+ bond yields and heavy lease commitments. Monday's print decides whether this week's AI-financing scare is contained or spreads.</span></li>
-      <li><b>Washington tail risks</b><span>The CR cleared Senate cloture 85–14, but Sen. Rick Scott is withholding consent over daylight saving time, and final passage had not been reported this evening. A short weekend lapse is possible. Waller confirmed a Trump email ("read it and deleted it"), and Cook's Dec 14 removal hearing keeps Fed-independence questions open.</span></li>
+      <li><b>Washington tail risks, one removed</b><span>The stopgap passed late Friday after Scott dropped his DST hold, so the shutdown risk is gone until Mar 19 (AP). Waller confirmed a Trump email ("read it and deleted it"), and Cook's Dec 14 removal hearing keeps Fed-independence questions open.</span></li>
     </ul>
   </div>
 `;
@@ -370,14 +384,15 @@ document.getElementById('tab-macro').innerHTML = `
     <div class="kpi"><div class="k-lbl">CPI y/y (Nov)</div><div class="k-val">3.7%</div><div class="k-chg flat">in line</div></div>
     <div class="kpi"><div class="k-lbl">CPI m/m</div><div class="k-val">−0.1%</div><div class="k-chg flat">energy-driven</div></div>
     <div class="kpi"><div class="k-lbl">Core CPI y/y</div><div class="k-val">2.9%</div><div class="k-chg flat">+0.2% m/m</div></div>
-    <div class="kpi"><div class="k-lbl">Senate CR cloture</div><div class="k-val">85–14</div><div class="k-chg down">final vote stalled (Scott/DST)</div></div>
+    <div class="kpi"><div class="k-lbl">Stopgap CR</div><div class="k-val">Passed</div><div class="k-chg up">Senate, late Fri · to Mar 19</div></div>
     <div class="kpi"><div class="k-lbl">Iran war-powers</div><div class="k-val">213–208</div><div class="k-chg up">House passed</div></div>
     <div class="kpi"><div class="k-lbl">FY27 deficit (2 mo)</div><div class="k-val">$587B</div><div class="k-chg down">+28% y/y</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Shutdown Watch — Midnight Tonight (evening status)</h2>
+      <h2><span class="ic"></span>Shutdown Watch — RESOLVED</h2>
       <ul>
+        <li><b>Saturday update:</b> AP (Mary Clare Jalonick, 02:02 UTC Dec 12) reports the Senate <b>passed the stopgap, averting a shutdown just hours before the midnight deadline</b>. Scott lifted his objection after Thune promised a DST vote; his office "expects a vote on his bill before the end of the year." The bill goes to Trump, who "has indicated he will sign it." AP did not give the final vote count. The background below is kept for the record.</li>
         <li>On Dec 9 the House passed a clean stopgap, 344–74, funding the government through <b>March 19</b> (Reuters via SCMP).</li>
         <li>The Senate failed to advance its own broader package, which included agriculture, defence and other policy. Democrats pushed to limit Iran war funding. Earlier in the week, leaders postponed a test vote on a vehicle bill (Bloomberg Government).</li>
         <li><b>Update:</b> the Senate voted <b>85–14</b> on Friday to advance the House bill. GovExec (1:24 p.m. ET) says a final vote is "expected later today." Schumer called the bill viable "while far from perfect," Trump backs it, and Thune said he is "disappointed that we're not doing more today." Without unanimous consent to speed it up, Senate rules push the final vote to Saturday, which would mean a brief lapse that one report says would have "minimal practical effect." Sen. Rick Scott is seeking a daylight-saving-time vote commitment. After the close, accounts still conflict: Express Gazette and Heritage Review headlines say the Senate "passed" or "cleared" the bill and averted a shutdown, but Heritage's text describes the 85–14 vote as ending debate. Newsquawk said voting was "continuing." <b>Evening:</b> no final-passage vote or signing had been reported in sources we could read. Sen. Rick Scott (R-Fla.) is withholding unanimous consent until he gets a vote on his Sunshine Protection Act (permanent DST). Thune cited "big disagreements" on DST and showed little appetite for a quick vote. Political.org and CNBC ("Daylight saving push jeopardizes government funding deal") both flag the delay. Without consent, the final vote defaults to Saturday, after the 12:01 a.m. lapse. <b>We have not confirmed final passage.</b> The Duckworth–Kaine amendment to defund offensive Iran operations was left out.</li>
@@ -397,6 +412,7 @@ document.getElementById('tab-macro').innerHTML = `
   </div>
   <div class="card">
     <h2><span class="ic"></span>Energy &amp; Geopolitics</h2>
+    <p><b>Weekend (Dec 11–12):</b> Iran declared Dec 12 a national non-working day because of energy shortages and influenza. The government says consumption must fall 20%, and the winter gas shortfall is forecast at 430 mcm/day (Trend). Student protests reached at least 7 universities, and Basij forces reportedly clashed with students at Tehran University. Iran's Strait Authority restated that ships calling at Israeli ports from Jan 1 will be barred from Hormuz for 24 months; ISW calls this a restatement of an existing ban, not an expansion. In the wider Gulf, the Houthis issued evacuation warnings for Riyadh's KAFD and Jeddah Port. A domestic Iranian energy crisis plus campus unrest increases regime pressure, which could cut either way for Hormuz risk.</p>
     <p><b>Iran:</b> the House voted 213–208 to end US military involvement in the Iran conflict unless Congress authorizes force. Whether the Senate acts, and whether the measure would survive a veto, is unclear. Markets are treating it as a signal of political fatigue with the war. <b>Israel:</b> Gadi Eisenkot's new minority government replaces Netanyahu, and reports say Trump welcomed the new premier.</p>
     <p><b>Ukraine:</b> Trump says Putin agreed to holiday ceasefires from Dec 31 to Jan 2 and Jan 6 to Jan 8. A Dec 24–26 pause is under consideration, and a 3,404-prisoner swap has been finalized. Ukraine has not confirmed. <b>Japan:</b> USD/JPY is ~161.2 after Finance Minister Katayama said Tokyo "won't hesitate to take decisive action." The BOJ is widely expected to hike to 1.5% next Friday, a risk to global term premia.</p>
     <p><b>Oil:</b> Brent fell from Thursday's $90.18 settlement to ~$82–83 (~−6%). January WTI settled near <b>$77.0 (−6.0%)</b>, its lowest since early August, and is down about 7% on the week (TipRanks). The WCS discount to WTI widened to $22.70. Other drivers: record Hormuz export volumes despite continued tanker attacks, and the IEA cutting its 2027 supply forecast by 1.3 mb/d while still projecting a ~2.5 mb/d surplus. Brent is still ~$11–13 above its ~$72 pre-war level. <b>Second-order effects:</b> airlines are up 8–15% (DAL +8%, UAL +11%, AAL +10%, ALK +12%) and Exxon/Chevron are down ~5%. Headline CPI gets help in December/January, but Barkin's Q1 price-pass-through warning limits how much of that reaches core.</p>
@@ -544,7 +560,7 @@ document.getElementById('tab-private').innerHTML = `
 document.getElementById('tab-cds').innerHTML = `
   <div class="methodology">
     <div class="mic">ℹ️</div>
-    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from today's closing equity/VIX moves (VIX 23.25, Russell −4.6% on the week), the oil move, cash-bond context and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
+    <div><b>Methodology note (weekend edition):</b> No DTCC CDS data file was attached to this run, and CDS markets are closed. Index estimates below are unchanged from Friday's close. This edition uses <b>publicly available news-based data</b>. Index-level CDX levels below are <b>qualitative, directional estimates</b>, inferred from today's closing equity/VIX moves (VIX 23.25, Russell −4.6% on the week), the oil move, cash-bond context and the AI-credit narrative. They are marked <b>(est.)</b> and are not live quotes. Single-name Oracle figures are <b>sourced</b> from news reporting and labeled separately.</div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Index CDS — Directional Estimates <span class="badge est">EST.</span></h2>
@@ -563,7 +579,8 @@ document.getElementById('tab-cds').innerHTML = `
     <div class="card">
       <h2><span class="ic"></span>Oracle (ORCL) — Sourced <span class="badge live">SOURCED</span></h2>
       <ul>
-        <li>5Y CDS hit a record <b>384.87bp</b> on Dec 4 (Markit via Reuters), versus ~35bp in mid-2025. No fresher print was found in today's reporting.</li>
+        <li>5Y CDS hit a record <b>384.87bp</b> on Dec 4 (Markit via Reuters), versus ~35bp in mid-2025. The FT reported it <b>above 400bp on Dec 7</b>. Bonds averaged ~74 cents, and protection now costs more than the average junk-bond yield (Bloomberg data, via TradingKey Dec 11).</li>
+        <li>Into the print: consensus EPS is $1.89 on $21.32B revenue. The options-implied move is <b>~15–16%</b> versus 8.9% median realized. RPO is $664B and last quarter's FCF was −$5B. The stock closed at $96.76 Thursday versus a $92.27 52-week low.</li>
         <li>The 2031 bond (7.45% coupon) traded at a record <b>8.47%</b> yield (Tradeweb).</li>
         <li>Debt ~$125–135B plus ~$288B of data-center lease commitments; negative FCF.</li>
         <li>S&amp;P BBB− / Moody's Baa2, both on negative outlook. One S&amp;P notch from high yield.</li>
@@ -590,9 +607,9 @@ document.getElementById('tab-outlook').innerHTML = `
     <h2><span class="ic"></span>Catalyst Calendar</h2>
     <table>
       <tr><th>When</th><th>Event</th><th>Why it matters</th></tr>
-            <tr><td>Tonight</td><td class="name">CFTC positioning (15:30 ET release)</td><td>Measures how far de-grossing went this week</td></tr>
-      <tr><td>Tonight midnight / Sat</td><td class="name">Senate final CR vote</td><td>Cloture 85–14 done; stalled on Rick Scott's DST demand, so a Saturday vote after a short lapse is plausible</td></tr>
-      <tr><td>Weekend</td><td class="name">Iran / Hormuz headlines</td><td>The airline-vs-energy rotation is exposed</td></tr>
+      <tr><td>Weekend</td><td class="name">Trump signs CR (expected)</td><td>Senate passed late Fri; shutdown averted through Mar 19</td></tr>
+      <tr><td>Weekend</td><td class="name">Iran / Hormuz / Houthi headlines</td><td>The airline-vs-energy rotation is exposed; Iran's domestic energy crisis is worsening</td></tr>
+      <tr><td>Sun evening</td><td class="name">Futures open / Asia</td><td>First read on whether Friday's chip rebound holds</td></tr>
       <tr><td>Mon Dec 14 (AMC)</td><td class="name">Oracle FQ2 earnings</td><td>Decides AI-credit direction: capex, FCF, financing, OpenAI exposure</td></tr>
       <tr><td>Mon Dec 14</td><td class="name">Cook removal hearing</td><td>Fed-independence risk premium</td></tr>
       <tr><td>Tue Dec 15</td><td class="name">Anthropic lockup expiry</td><td>~303M shares eligible for sale; tests AI private-to-public valuations</td></tr>
@@ -630,7 +647,7 @@ document.getElementById('tab-outlook').innerHTML = `
       <li>The oil rotation (long airlines, short energy) is crowded after a 5–6% move. Size it for Iran headline risk over the weekend.</li>
       <li>Rates: the 10Y range is 4.85–5.05%. Waller made January a live base case ("Dec + Jan ≈ 50bp"), so ~67% odds look low. Lean toward front-end shorts and fade 2Y rallies.</li>
       <li><b>New after Waller:</b> his focus on bank exposure to AI lending is a reason to own bank/broker protection alongside ORCL. Lenders, not just builders, now carry the AI-credit tail.</li>
-      <li>Watch the Senate tonight. Cloture at 85–14 makes a long lapse unlikely even with the Scott/DST hold-up, and markets can absorb a short one. Bigger weekend risk: Iran/Hormuz headlines against a crowded long-airlines/short-energy position.</li>
+      <li><b>Shutdown resolved:</b> the Senate passed the CR late Friday, so the data calendar is intact. Use the 15–16% ORCL implied move to set hedge size: straddles are expensive, so CDS or HY-index protection may be the cheaper way to express the view. Main weekend risk: Iran/Hormuz headlines against a crowded long-airlines/short-energy position.</li>
     </ul>
   </div>
 `;
