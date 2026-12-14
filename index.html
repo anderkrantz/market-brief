@@ -216,13 +216,13 @@
       </div>
     </div>
     <div class="header-meta">
-      <div><span class="dot"></span><span class="live">MARKET OPEN EDITION</span> — Monday, Dec 14, 2026</div>
-      <div>US cash session open · levels as of ~10:15 ET (07:15 PT) · Friday Dec 11 finals for reference</div>
+      <div><span class="dot"></span><span class="live">MID-MORNING EDITION</span> — Monday, Dec 14, 2026</div>
+      <div>US cash session · levels as of ~10:30 ET (07:30 PT) · rerun 11:10 ET with corrected Anthropic lock-up detail</div>
     </div>
   </div>
   <div class="banner">
     <span class="tag">ORACLE DAY</span>
-    <span class="msg"><b>Weak open into Oracle's print tonight; the Gulf has a new front in Kuwait.</b> The S&amp;P opened <b>+0.24% at ~7,083</b> after futures faded from +0.8% overnight to +0.2% at the bell (Nasdaq +0.43%, Dow flat). Iran's IRGC says it hit a US drone-control centre at <b>Ali Al Salem air base in Kuwait</b>; Kuwait called it a "dangerous escalation", and no casualties have been reported. Iran's navy also says 3–4 tankers are on fire east of Hormuz after hitting mines; this is unverified, and CENTCOM denied similar claims Sunday. UKMTO confirms one projectile hit off Limah, Oman. Even so, <b>Brent is only ~$85.5–85.9 (+~1%)</b>. 10Y ~4.89% (+1bp); <b>2s10s is the flattest in two years</b>. <b>Oracle reports after the close:</b> options imply a ~15–16% move, and CDS implies a ~29% 5-year default probability (WSJ/LSEG). Also in play today: the White House hearing on removing Fed Governor <b>Cook</b>, and <b>BMY −7–10%</b> on a Phase 3 stroke-trial miss.</span>
+    <span class="msg"><b>AI bid returns into Oracle's print tonight; the Gulf has a new front in Kuwait.</b> After a soft +0.24% open, the S&amp;P was <b>+0.63% at ~7,111</b> by mid-morning. Nasdaq +1.03%, Russell +0.78%, Dow +0.19%, VIX 22.5. <b>Oracle +5.5–5.8% (~$102.5–102.8)</b>. Iran's IRGC says it hit a US drone-control centre at <b>Ali Al Salem air base in Kuwait</b>; Kuwait called it a "dangerous escalation", and no casualties have been reported. Iran's navy also says 3–4 tankers are on fire east of Hormuz after hitting mines; this is unverified, and CENTCOM denied similar claims Sunday. UKMTO confirms one projectile hit off Limah, Oman. Even so, <b>Brent is only ~$85.7 (+1.1%)</b>, WTI ~$78.1. 10Y ~4.90% (+1bp); <b>2s10s is the flattest in two years</b>. <b>Oracle reports after the close:</b> options imply a ~15–16% move, and CDS implies a ~29% 5-year default probability (WSJ/LSEG). Also in play today: the White House hearing on removing Fed Governor <b>Cook</b>; <b>BMY −7–8.5%</b> on a Phase 3 stroke-trial miss; and <b>Anthropic −~4% (~$117)</b> before the second of its staggered lock-up releases, which lets holders sell <b>up to</b> 303M shares from Tuesday.</span>
   </div>
   <div class="ticker-wrap">
     <div class="ticker-track" id="tickerTrack"></div>
@@ -241,36 +241,40 @@
 </main>
 
 <div class="footer-note">
-  US Market Intelligence Brief · Monday Dec 14, 2026 · Open edition (~10:15 ET) · Sources: ChainCatcher/Gate (9:32 ET open levels), TipRanks (futures 5:40 ET; The Fly morning movers 13:56 UTC), SquawkNews LiveCast (futures path, cross-asset, Asia closes, deal headlines through 11:35 UTC), Yahoo Finance live blog (futures, VIX, 10Y, calendar), 24/7 Wall St (Oracle setup), CNBC via Morningbeat/KhanList (Treasury yields), Reuters via Factrail, Wisevoter, Commodity Board (oil), The Defense Post and Al Jazeera (Kuwait/Ali Al Salem, Hormuz), StockAnalysis/Bloomberg (BMY/JNJ milvexian), News USA Today/TradingKey (Oracle/Anthropic premarket, analyst initiations), Stocktwits/WSJ-LSEG (ORCL CDS default probability, OpenAI), Morningstar and FMP (Oracle preview), AP via PBS and Reuters via GSM Global News (Cook hearing), Dailymarket.report (Friday HY spread, calendar) and the prior weekend edition (Friday closes) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Moves marked "~" are approximate, and pre-open figures vary by source and time.
+  US Market Intelligence Brief · Monday Dec 14, 2026 · Mid-morning edition (~10:30 ET levels; rerun 11:10 ET to correct Anthropic lock-up detail) · Sources: Around Prague aggregation of wire reports (10:11–10:50 ET intraday levels, movers), AP via BNN Bloomberg (oil, futures), 24/7 Wall St (Anthropic price, analyst initiations, lock-up terms), Regards of Wallstreet, FinanceFeeds, The Motley Fool, Fast Company, Admirals and Wikipedia (Anthropic lock-up schedule: secondary sources; the 424B4 prospectus could not be retrieved this run), Oninvest (Nasdaq-100 change), ChainCatcher/Gate (9:32 ET open levels), TipRanks (futures 5:40 ET; The Fly morning movers 13:56 UTC), SquawkNews LiveCast (futures path, cross-asset, Asia closes, deal headlines through 11:35 UTC), Yahoo Finance live blog (futures, VIX, 10Y, calendar), 24/7 Wall St (Oracle setup), CNBC via Morningbeat/KhanList (Treasury yields), Reuters via Factrail, Wisevoter, Commodity Board (oil), The Defense Post and Al Jazeera (Kuwait/Ali Al Salem, Hormuz), StockAnalysis/Bloomberg (BMY/JNJ milvexian), News USA Today/TradingKey (Oracle/Anthropic premarket, analyst initiations), Stocktwits/WSJ-LSEG (ORCL CDS default probability, OpenAI), Morningstar and FMP (Oracle preview), AP via PBS and Reuters via GSM Global News (Cook hearing), Dailymarket.report (Friday HY spread, calendar) and the prior weekend edition (Friday closes) · Not investment advice · Index CDS levels are news-based directional estimates, marked (est.) · Moves marked "~" are approximate, and pre-open figures vary by source and time.
 </div>
 
 <script>
 // ---------- TICKER DATA ----------
 const tickerData = [
-  {lbl:"S&P 500 (open)", val:"7,082.9", chg:"+0.24%", dir:"up"},
-  {lbl:"NASDAQ (open)", val:"23,690.2", chg:"+0.43%", dir:"up"},
-  {lbl:"DOW (open)", val:"49,002.2", chg:"+0.02%", dir:"up"},
-  {lbl:"RUSSELL FUT (pre)", val:"", chg:"~+0.3%", dir:"up"},
-  {lbl:"VIX", val:"~23.5", chg:"+~1%", dir:"down"},
+  {lbl:"S&P 500", val:"7,110.70", chg:"+0.63%", dir:"up"},
+  {lbl:"NASDAQ", val:"23,830.94", chg:"+1.03%", dir:"up"},
+  {lbl:"DOW", val:"49,085.04", chg:"+0.19%", dir:"up"},
+  {lbl:"RUSSELL 2000", val:"2,666.78", chg:"+0.78%", dir:"up"},
+  {lbl:"VIX", val:"22.51", chg:"−3.2%", dir:"up"},
   {lbl:"UST 2Y", val:"~4.77%", chg:"+2bp", dir:"down"},
-  {lbl:"UST 10Y", val:"~4.89%", chg:"+1bp", dir:"down"},
+  {lbl:"UST 10Y", val:"~4.90%", chg:"+1bp", dir:"down"},
   {lbl:"UST 30Y", val:"~5.27%", chg:"flat", dir:"flat"},
   {lbl:"2s10s", val:"~12bp", chg:"2-yr low", dir:"down"},
   {lbl:"FED FUNDS", val:"4.00–4.25%", chg:"+25bp Dec 9", dir:"flat"},
-  {lbl:"BRENT", val:"~$85.5–85.9", chg:"+~1%", dir:"up"},
-  {lbl:"WTI", val:"~$77.9–78.2", chg:"+~1%", dir:"up"},
-  {lbl:"GOLD", val:"~$3,700", chg:"−~1%", dir:"down"},
+  {lbl:"BRENT", val:"~$85.7", chg:"+1.1%", dir:"up"},
+  {lbl:"WTI", val:"$78.07", chg:"+1.1%", dir:"up"},
+  {lbl:"GOLD", val:"$3,704", chg:"−1.1%", dir:"down"},
   {lbl:"SILVER", val:"~$42.5", chg:"−~3%", dir:"down"},
   {lbl:"BITCOIN", val:"~$46,800", chg:"−~2.5%", dir:"down"},
   {lbl:"DXY", val:"", chg:"+0.2%", dir:"up"},
   {lbl:"USD/JPY", val:"~161.5+", chg:"+0.36% · BOJ Fri", dir:"up"},
   {lbl:"NIKKEI (cl)", val:"58,683.56", chg:"+1.9%", dir:"up"},
   {lbl:"KOSPI (cl)", val:"5,131.24", chg:"+1.3%", dir:"up"},
-  {lbl:"ORCL (pre)", val:"~$99.90", chg:"+2–2.8% · AMC", dir:"up"},
+  {lbl:"ORCL", val:"~$102.5", chg:"+5.5% · AMC", dir:"up"},
   {lbl:"ORCL IMPLIED MOVE", val:"~15–16%", chg:"largest since 2011", dir:"flat"},
-  {lbl:"ANT (pre)", val:"~$118.97", chg:"−2–3% · lockup Tue", dir:"down"},
-  {lbl:"BMY (pre)", val:"", chg:"−7% to −10%", dir:"down"},
-  {lbl:"BA (pre)", val:"", chg:"−4%", dir:"down"},
+  {lbl:"ANT", val:"~$117", chg:"−~4% · up to 303M sh eligible Tue", dir:"down"},
+  {lbl:"BMY", val:"", chg:"−7% to −8.5%", dir:"down"},
+  {lbl:"TSLA", val:"$365.45", chg:"+4.7%", dir:"up"},
+  {lbl:"AMD", val:"", chg:"+3.5%", dir:"up"},
+  {lbl:"AVGO", val:"", chg:"+2.7%", dir:"up"},
+  {lbl:"CMG", val:"", chg:"−7.3%", dir:"down"},
+  {lbl:"BA", val:"", chg:"−1.4% to −4.8%", dir:"down"},
   {lbl:"ORKA (pre)", val:"", chg:"+13%", dir:"up"},
   {lbl:"GEV (pre)", val:"", chg:"+2% · Citi Buy", dir:"up"},
   {lbl:"KUWAIT", val:"Ali Al Salem", chg:"IRGC strike claim", dir:"down"},
@@ -314,21 +318,21 @@ function renderNav(){
 // ---------- OVERVIEW ----------
 document.getElementById('tab-overview').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">S&amp;P 500 (open)</div><div class="k-val">7,082.9</div><div class="k-chg up">+0.24%</div></div>
-    <div class="kpi"><div class="k-lbl">Nasdaq (open)</div><div class="k-val">23,690</div><div class="k-chg up">+0.43%</div></div>
-    <div class="kpi"><div class="k-lbl">Dow (open)</div><div class="k-val">49,002</div><div class="k-chg flat">+0.02%</div></div>
-    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">~23.5</div><div class="k-chg down">+~1% pre-open</div></div>
-    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">~4.89%</div><div class="k-chg down">+1bp</div></div>
-    <div class="kpi"><div class="k-lbl">Brent</div><div class="k-val">~$85.7</div><div class="k-chg up">+~1% off 4-mo low</div></div>
-    <div class="kpi"><div class="k-lbl">Cushion to −10%</div><div class="k-val">~0.6%</div><div class="k-chg flat">correction line ~7,037</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P 500</div><div class="k-val">7,110.70</div><div class="k-chg up">+0.63%</div></div>
+    <div class="kpi"><div class="k-lbl">Nasdaq</div><div class="k-val">23,831</div><div class="k-chg up">+1.03%</div></div>
+    <div class="kpi"><div class="k-lbl">Dow</div><div class="k-val">49,085</div><div class="k-chg up">+0.19%</div></div>
+    <div class="kpi"><div class="k-lbl">VIX</div><div class="k-val">22.51</div><div class="k-chg up">−3.2%</div></div>
+    <div class="kpi"><div class="k-lbl">UST 10Y</div><div class="k-val">~4.90%</div><div class="k-chg down">+1bp</div></div>
+    <div class="kpi"><div class="k-lbl">Brent</div><div class="k-val">~$85.7</div><div class="k-chg up">+1.1% off 4-mo low</div></div>
+    <div class="kpi"><div class="k-lbl">Cushion to −10%</div><div class="k-val">~1.0%</div><div class="k-chg flat">correction line ~7,037</div></div>
     <div class="kpi"><div class="k-lbl">ORCL implied move</div><div class="k-val">~15–16%</div><div class="k-chg flat">Mon AMC</div></div>
   </div>
 
   <div class="card" style="border-color:#1d4a30">
-    <h2><span class="ic" style="background:var(--green)"></span>Monday Open (~10:15 ET): the overnight bid has faded into Oracle</h2>
-    <p style="color:var(--text)"><b>The tape.</b> S&amp;P futures were up as much as <b>+0.83%</b> overnight on the Asia relief bid: the Nikkei closed +1.9% at 58,684, the KOSPI +1.3% and SoftBank +5.9%. They faded steadily through the European morning and were +0.17–0.26% by 8:55 ET (SquawkNews; The Fly). The cash open matched: <b>S&amp;P +0.24% at 7,082.9, Nasdaq +0.43% at 23,690, Dow +0.02% at 49,002</b> (Gate data, 9:32 ET). VIX ticked back up to ~23.5. Gold fell ~1% and silver ~3%, and Bitcoin is ~$46.8k (−2–3%). The market will not commit before Oracle reports.</p>
-    <p><b>Gulf: geography widens, crude doesn't move much.</b> The IRGC says it fired missiles and drones at <b>Ali Al Salem air base in Kuwait</b>, aiming at a US "radio guidance and communications center" for drones. It frames this as retaliation for a US-Israeli strike on a telecom tower on Hengam Island. Kuwait's army says its air defences engaged "hostile drone attacks". Kuwait's Foreign Ministry condemned "repeated" attacks as a "dangerous escalation". No casualties have been reported and the US has not commented (Defense Post; Al Jazeera). Iran's navy, via Tasnim, says three, later four, tankers caught fire after hitting mines in a "restricted area east of the Strait". That is unverified, and CENTCOM said on Sunday that primary lanes "remain clear today". UKMTO separately confirms an outbound tanker was hit by a projectile off Limah, Oman, causing a fire and no casualties. Brent trades at only <b>$85.4–85.9</b> (+0.7% to +1.3% by source), recovering a small part of Friday's −6%. Markets are pricing these as contained incidents. That is the asymmetry to watch.</p>
-    <p><b>Single names.</b> <b>Bristol Myers −7% to −10%</b>: the Phase 3 LIBREXIA stroke trial of milvexian, run with J&amp;J (JNJ −1.3%), missed its primary endpoint; the AF trial reads out in Q1 2027. <b>Oracle +2% to +2.8% (~$99.90)</b> ahead of its results. <b>Anthropic −2% to −3% (~$119)</b> ahead of Tuesday's lockup expiry of roughly 300M shares, even with a wave of initiations: JPM and MS Overweight with $175 targets, Jefferies Buy $165, RBC Outperform $154, Barclays Overweight $148. <b>Boeing −4%</b>: Reuters says GE is changing its approach to the GE9X seal fix for the 777X. <b>Oruka +13%</b>, <b>GE Vernova +2%</b> (Citi upgrade to Buy), HP −2% (JPM to Underweight), Freeport −2% (Wells to Equal Weight), Costco cut to Hold at Jefferies.</p>
+    <h2><span class="ic" style="background:var(--green)"></span>Monday Mid-Morning (~10:30 ET): AI bid returns into Oracle</h2>
+    <p style="color:var(--text)"><b>The tape.</b> S&amp;P futures were up as much as <b>+0.83%</b> overnight on the Asia relief bid: the Nikkei closed +1.9% at 58,684, the KOSPI +1.3% and SoftBank +5.9%. They faded steadily through the European morning and were +0.17–0.26% by 8:55 ET (SquawkNews; The Fly). The cash open matched (<b>S&amp;P +0.24% at 7,082.9</b>, 9:32 ET, Gate data), but dip-buyers came back into AI hardware within the first hour. By ~10:30 ET: <b>S&amp;P +0.63% at 7,110.70, Nasdaq +1.03% at 23,830.94, Russell 2000 +0.78% at 2,666.78, Dow +0.19% at 49,085.04</b>. VIX 22.51 (−3.2%), gold −1.1% to $3,704, Bitcoin ~$46.8k (−2%). Leaders: Oracle +5.5–5.8%, Tesla +4.7%, AMD +3.5%, Broadcom +2.7%. Laggards: Chipotle −7.3%, Netflix −3%. Pre-earnings short covering in Oracle is driving the tape, so the move could reverse sharply after 4pm.</p>
+    <p><b>Gulf: geography widens, crude doesn't move much.</b> The IRGC says it fired missiles and drones at <b>Ali Al Salem air base in Kuwait</b>, aiming at a US "radio guidance and communications center" for drones. It frames this as retaliation for a US-Israeli strike on a telecom tower on Hengam Island. Kuwait's army says its air defences engaged "hostile drone attacks". Kuwait's Foreign Ministry condemned "repeated" attacks as a "dangerous escalation". No casualties have been reported and the US has not commented (Defense Post; Al Jazeera). Iran's navy, via Tasnim, says three, later four, tankers caught fire after hitting mines in a "restricted area east of the Strait". That is unverified, and CENTCOM said on Sunday that primary lanes "remain clear today". UKMTO separately confirms an outbound tanker was hit by a projectile off Limah, Oman, causing a fire and no casualties. Brent trades at only <b>~$85.7 (+1.1%)</b> and WTI $78.07, recovering a small part of Friday's −6%. Markets are pricing these as contained incidents. That is the asymmetry to watch.</p>
+    <p><b>Single names.</b> <b>Bristol Myers −7% to −8.5%</b>: the Phase 3 LIBREXIA stroke trial of milvexian, run with J&amp;J (JNJ −1.3% pre-market), missed its primary endpoint; the AF trial reads out in Q1 2027. <b>Oracle +5.5–5.8% (~$102.5–102.8)</b> ahead of its results. <b>Anthropic −~4% (~$117 against a $121.64 Friday close; IPO price $83)</b> as research initiations arrive at the end of the quiet period: Jefferies Buy $165 (top pick), Goldman Buy $164, JPM Overweight $175, BMO Outperform $150, with others reported in a $148–175 range. The overhang is <b>Tuesday Dec 15</b>, when the <b>second</b> of roughly 23 staggered lock-up releases makes <b>up to ~303M shares</b> eligible for sale (see the Private Markets tab). <b>Boeing −1.4% to −4.8%</b> (sources differ on size and driver): The Fly cites Reuters on GE changing its approach to the GE9X seal fix for the 777X. <b>Oruka +13%</b>, <b>GE Vernova +2%</b> (Citi upgrade to Buy), HP −2% (JPM to Underweight), Freeport −2% (Wells to Equal Weight), Costco cut to Hold at Jefferies.</p>
     <p><b>Washington.</b> The White House "committee of inquiry" chaired by Hassett meets today on removing Governor <b>Lisa Cook</b>, with DOJ presenting. Her lawyer called it an "ambush" she won't attend (AP, Dec 11), though Reuters (Dec 12) said her attendance remained unclear. Trump repeated that the US "may go offensive and just finish it all off" on Iran and said he would veto defense bills that restrict operations.</p>
   </div>
 
@@ -342,8 +346,8 @@ document.getElementById('tab-overview').innerHTML = `
       <div class="bitem hot"><div class="bdate">DEC 10 (THU)</div><div class="btxt">CPI 3.7% plus Nscale pauses its Anthropic-linked campus: <b>S&amp;P −2.91%</b>, Dow −1,587.</div></div>
       <div class="bitem"><div class="bdate">DEC 11 (FRI)</div><div class="btxt">Semis rebound (SOX +4.2%), oil −6% on de-escalation hopes, Waller says an AI correction is "fine". S&amp;P +0.28% to 7,066, about 0.4% above the correction line; −3.2% on the week.</div></div>
       <div class="bitem"><div class="bdate">DEC 12–13 (WEEKEND)</div><div class="btxt">CR signed (funding to Mar 19). The IRGC claims up to five tankers mined, and CENTCOM calls it "FALSE". Confirmed projectile hits: Khasab and <i>Captain Leon</i>. Houthis claim strikes on Saudi Jeddah and the East-West pipeline.</div></div>
-      <div class="bitem hot"><div class="bdate">DEC 14 (MON) — THIS EDITION</div><div class="btxt">UKMTO confirms the Limah hit; the IRGC claims a strike on <b>Kuwait's Ali Al Salem</b>. Asia rallies, and the US opens only <b>+0.2%</b> as futures fade. Brent ~+1%. BMY trial miss. Cook hearing. <b>Oracle after the close.</b></div></div>
-      <div class="bitem"><div class="bdate">THIS WEEK</div><div class="btxt">Tue: Anthropic lockup expiry, PPI, Empire State, Trump–Xi dinner (G20) · Wed: retail sales, Lennar · Thu: Micron, Nike, Lutnick on chip export controls · Fri: BOJ (hike to 1.5% expected), quad witching.</div></div>
+      <div class="bitem hot"><div class="bdate">DEC 14 (MON) — THIS EDITION</div><div class="btxt">UKMTO confirms the Limah hit; the IRGC claims a strike on <b>Kuwait's Ali Al Salem</b>. Asia rallies, and the US opens only <b>+0.2%</b> as futures fade, then rebuilds to <b>+0.6%</b> on an AI bid led by ORCL. Brent +1%. BMY trial miss. Cook hearing. <b>Oracle after the close.</b></div></div>
+      <div class="bitem"><div class="bdate">THIS WEEK</div><div class="btxt">Tue: Anthropic lock-up release step 2 (up to ~303M shares), PPI, Empire State, Trump–Xi dinner (G20) · Wed: retail sales, Lennar · Thu: Micron, Nike, Lutnick on chip export controls · Fri: BOJ (hike to 1.5% expected), quad witching.</div></div>
     </div>
   </div>
 
@@ -358,8 +362,8 @@ document.getElementById('tab-overview').innerHTML = `
       <li><b>Oracle is the systemic test, tonight</b><span>Oracle has $664B of RPO, free cash flow of −$5.4B last quarter, and says FCF won't turn positive until 2H FY28. OpenAI's $300B contract is at the centre. Consensus is EPS $1.89 on revenue of ~$21.3B. The print decides whether AI-financing stress stays contained or spreads to hyperscaler IG and bank books.</span></li>
       <li><b>The Gulf front widens, but crude doesn't follow</b><span>In ~72h there have been confirmed hits off Khasab, the <i>Captain Leon</i> and Limah, plus an IRGC-claimed strike on a US base in Kuwait. Brent is still ~$85, only +1% after Friday's −6%. Upside crude volatility looks under-priced against this escalation and Trump's "go offensive" rhetoric.</span></li>
       <li><b>No Fed put, and a curve that says so</b><span>2s10s is the flattest in two years as the front end prices more 2027 hikes (median dot 4.6%). The Cook hearing adds a Fed-independence premium, but the hawkish reaction function hasn't changed.</span></li>
-      <li><b>AI dispersion, and supply hitting the public AI names</b><span>The Anthropic lockup (~300M shares Tuesday) is testing whether its sell-side initiation wave can hold the price. AVGO/MU-style suppliers with real demand keep beating leveraged builders. Micron on Thursday is the next check on demand.</span></li>
-      <li><b>December liquidity is a trap</b><span>The S&amp;P is ~0.6% above the 10% correction line. Oracle, the lockup, PPI, retail sales, Micron, the BOJ and quad witching all land in five sessions. The market is set up for large moves in both directions.</span></li>
+      <li><b>AI dispersion, and supply hitting the public AI names</b><span>Anthropic's staggered lock-up is the test of whether its sell-side initiation wave can hold the price. Up to ~303M shares become eligible Tuesday (about 2.3% of shares outstanding, but roughly 21–25% of the current float), with ~1.6B in dated releases through Feb 2. Index buying from its Nasdaq-100 entry on Dec 21 partly offsets that supply. AVGO/MU-style suppliers with real demand keep beating leveraged builders. Micron on Thursday is the next check on demand.</span></li>
+      <li><b>December liquidity is a trap</b><span>The S&amp;P is ~0.6% above the 10% correction line. Oracle, the Anthropic lock-up step, PPI, retail sales, Micron, the BOJ and quad witching all land in five sessions. The market is set up for large moves in both directions.</span></li>
     </ul>
   </div>
 `;
@@ -443,30 +447,34 @@ document.getElementById('tab-rates').innerHTML = `
 // ---------- EQUITIES ----------
 document.getElementById('tab-equities').innerHTML = `
   <div class="kpi-strip">
-    <div class="kpi"><div class="k-lbl">Futures peak (o/n)</div><div class="k-val">+0.83%</div><div class="k-chg down">faded to +0.2%</div></div>
-    <div class="kpi"><div class="k-lbl">Oracle (pre)</div><div class="k-val">~$99.90</div><div class="k-chg up">+2–2.8% · −49% YTD</div></div>
-    <div class="kpi"><div class="k-lbl">Anthropic (pre)</div><div class="k-val">~$119</div><div class="k-chg down">−2–3%</div></div>
-    <div class="kpi"><div class="k-lbl">Bristol Myers</div><div class="k-val">−7–10%</div><div class="k-chg down">milvexian miss</div></div>
-    <div class="kpi"><div class="k-lbl">S&amp;P from record</div><div class="k-val">~−9.4%</div><div class="k-chg flat">7,818.93 peak</div></div>
+    <div class="kpi"><div class="k-lbl">Russell 2000</div><div class="k-val">2,666.78</div><div class="k-chg up">+0.78%</div></div>
+    <div class="kpi"><div class="k-lbl">Oracle</div><div class="k-val">~$102.5</div><div class="k-chg up">+5.5% · −49% YTD</div></div>
+    <div class="kpi"><div class="k-lbl">Anthropic</div><div class="k-val">~$117</div><div class="k-chg down">−~4% · IPO $83</div></div>
+    <div class="kpi"><div class="k-lbl">Bristol Myers</div><div class="k-val">−7–8.5%</div><div class="k-chg down">milvexian miss</div></div>
+    <div class="kpi"><div class="k-lbl">S&amp;P from record</div><div class="k-val">~−9.1%</div><div class="k-chg flat">7,818.93 peak</div></div>
   </div>
   <div class="grid2">
     <div class="card">
-      <h2><span class="ic"></span>Pre-market / Opening Movers (Dec 14)</h2>
+      <h2><span class="ic"></span>Movers (Dec 14, pre-market to ~10:50 ET)</h2>
       <table>
         <tr><th>Name</th><th>Move</th><th>Driver</th></tr>
         <tr><td class="name">Oruka (ORKA)</td><td class="up">+13%</td><td>EVERLAST-A Phase 2a week-52 data</td></tr>
-        <tr><td class="name">Oracle (ORCL)</td><td class="up">+2% to +2.8%</td><td>Into FQ2 results after the close</td></tr>
+        <tr><td class="name">Oracle (ORCL)</td><td class="up">+5.5% to +5.8%</td><td>Short covering into FQ2 results after the close; Wells: chart "dislocated from the fundamentals"</td></tr>
+        <tr><td class="name">Tesla (TSLA)</td><td class="up">+4.7%</td><td>$365.45; no single catalyst reported</td></tr>
+        <tr><td class="name">AMD / Broadcom</td><td class="up">+3.5% / +2.7%</td><td>AI-hardware rebound continues</td></tr>
         <tr><td class="name">GE Vernova (GEV)</td><td class="up">+2%</td><td>Citi upgrades to Buy, PT $988</td></tr>
         <tr><td class="name">Baker Hughes (BKR)</td><td class="up">higher</td><td>Sells SSPS unit to Expro for $3.5B</td></tr>
-        <tr><td class="name">Bristol Myers (BMY)</td><td class="down">−7% to −10%</td><td>Phase 3 LIBREXIA stroke trial misses primary endpoint</td></tr>
+        <tr><td class="name">Bristol Myers (BMY)</td><td class="down">−7% to −8.5%</td><td>Phase 3 LIBREXIA stroke trial misses primary endpoint</td></tr>
         <tr><td class="name">J&amp;J (JNJ)</td><td class="down">−1.3%</td><td>Milvexian partner</td></tr>
-        <tr><td class="name">Boeing (BA)</td><td class="down">−4%</td><td>GE changes approach to GE9X seal fix (777X)</td></tr>
-        <tr><td class="name">Anthropic (ANT)</td><td class="down">−2% to −3%</td><td>Tuesday lockup (~300M shares) outweighs Overweight/Buy initiations</td></tr>
+        <tr><td class="name">Chipotle (CMG)</td><td class="down">−7.3%</td><td>Valuation and debt concerns (10:50 ET)</td></tr>
+        <tr><td class="name">Netflix (NFLX)</td><td class="down">−3.0%</td><td>—</td></tr>
+        <tr><td class="name">Boeing (BA)</td><td class="down">−1.4% to −4.8%</td><td>GE changing its approach to the GE9X seal fix (777X), per The Fly; sources differ</td></tr>
+        <tr><td class="name">Anthropic (ANT)</td><td class="down">−~4% (~$117)</td><td>Up to ~303M shares eligible from Tue (release step 2 of ~23) outweighs Buy/Overweight initiations ($150–175 PTs)</td></tr>
         <tr><td class="name">HP Inc. (HPQ)</td><td class="down">−2%</td><td>JPM downgrades to Underweight, PT $30</td></tr>
         <tr><td class="name">Freeport (FCX)</td><td class="down">−2%</td><td>Wells Fargo to Equal Weight, PT $50 (from $79)</td></tr>
         <tr><td class="name">Costco (COST)</td><td>—</td><td>Jefferies downgrades to Hold, PT $1,100</td></tr>
       </table>
-      <p style="margin-top:8px;font-size:11.5px">Sources: The Fly via TipRanks (13:56 UTC), StockAnalysis, News USA Today/TradingKey, SquawkNews. Premarket percentages differ by source and time.</p>
+      <p style="margin-top:8px;font-size:11.5px">Sources: Around Prague (wire aggregation, 10:11–10:50 ET), 24/7 Wall St, The Fly via TipRanks (13:56 UTC), StockAnalysis, SquawkNews. Percentages differ by source and time.</p>
     </div>
     <div class="card">
       <h2><span class="ic"></span>Oracle Into the Print</h2>
@@ -487,7 +495,7 @@ document.getElementById('tab-equities').innerHTML = `
   <div class="card">
     <h2><span class="ic"></span>Equity Read-Through</h2>
     <ul>
-      <li><b>The overnight fade matters.</b> Futures were +0.8% on the Asia bounce and are +0.2% at the cash open, so US buyers are unwilling to pay up before Oracle. Expect a narrow, low-conviction session and positioning into the close.</li>
+      <li><b>A V-shaped morning.</b> Futures faded from +0.8% to a +0.2% open, then the cash market rebuilt to +0.6% led by ORCL, AMD and AVGO. This is positioning ahead of the print rather than conviction; small caps (+0.8%) joining in is the healthier sign.</li>
       <li><b>The read from Oracle reaches well past ORCL:</b> Nvidia (−27% in a month), neoclouds, AI-power utilities (Friday's worst sector), and the banks Waller flagged for exposure to AI lending.</li>
       <li><b>Pharma rotation:</b> the BMY miss hits the Eliquis-successor story (Eliquis sales +25% in Q3). The atrial-fibrillation trial readout in Q1 2027 is now binary.</li>
       <li><b>Energy versus airlines:</b> Friday's long-airlines/short-energy trade got only a modest test from today's +1% in crude. A confirmed escalation in Kuwait could make it hurt.</li>
@@ -501,7 +509,7 @@ document.getElementById('tab-private').innerHTML = `
     <div class="kpi"><div class="k-lbl">BKR → Expro</div><div class="k-val">$3.5B</div><div class="k-chg up">SSPS unit</div></div>
     <div class="kpi"><div class="k-lbl">BP → Serica</div><div class="k-val">≤$3.6B</div><div class="k-chg up">North Sea</div></div>
     <div class="kpi"><div class="k-lbl">AZN → Rhythm</div><div class="k-val">~$10B</div><div class="k-chg flat">reported, nearing</div></div>
-    <div class="kpi"><div class="k-lbl">Anthropic lockup</div><div class="k-val">~300M sh</div><div class="k-chg down">Tue Dec 15</div></div>
+    <div class="kpi"><div class="k-lbl">ANT lock-up step 2</div><div class="k-val">≤303M sh</div><div class="k-chg down">Tue Dec 15 · 174M A + 129M N</div></div>
   </div>
   <div class="grid2">
     <div class="card">
@@ -519,7 +527,9 @@ document.getElementById('tab-private').innerHTML = `
     <div class="card">
       <h2><span class="ic"></span>AI Infrastructure &amp; Private Credit</h2>
       <ul>
-        <li><b>Anthropic lockup (Tue):</b> about 300M shares unlock. The sell-side is supportive (PTs $148–175 against ~$119), but the stock is falling anyway, so private-to-public AI marks are being tested.</li>
+        <li><b>Anthropic lock-up, corrected detail:</b> this is a <b>staggered</b> release, not a single expiry. The IPO priced Nov 18 at $83 (Nasdaq: ANT, first trade Nov 19). <b>Step 1</b> was Nov 19, when up to ~315M shares held by employees and non-founder officers became sellable. <b>Step 2, Tue Dec 15</b> (day 27 after the prospectus; ~6:00 ET pre-market per Regards of Wallstreet): <b>up to ~303M shares</b> (~174M Class A + ~129M Class N). That is a <b>ceiling</b>, not forced selling: holders choose whether to sell. It equals ~2.3% of ~13.4B shares outstanding but ~21–25% of the tradable float. <b>Next steps:</b> Jan 5 (~303M), Jan 19 (~353M), Feb 2 (~353M), then ~1.7B two trading days after FY2026 results (date not set). Larger holders (>0.5%) and co-founders stay restricted longer, up to day 365 (Nov 18, 2027) or the Q3 FY27 report.</li>
+        <li><b>Caveats:</b> these terms come from secondary reporting (Regards of Wallstreet, FinanceFeeds, Motley Fool, Admirals, 24/7 Wall St), which agree on the Dec 15 date and the 303M ceiling. Fast Company counts only the 174M Class A shares. Sources conflict on whether strategic Class N holders such as Google and Amazon are inside the schedule or restricted only under Rule 144. The 424B4 prospectus could not be retrieved this run to settle it. <b>Offset:</b> Anthropic replaces CoreWeave in the Nasdaq-100 effective Dec 21 (Oninvest), which brings index demand.</li>
+        <li><b>Read:</b> the sell-side is constructive (PTs $150–175 against ~$117), and the stock is ~40% above its $83 IPO price, which gives unlocked holders an incentive to sell. Private-to-public AI marks are being tested.</li>
         <li><b>Nscale:</b> its West Virginia campus, built for Anthropic and worth up to $45B, is still paused and reportedly for sale. Watch the buyer and price as a mark for private AI infrastructure.</li>
         <li><b>Oracle's funding plan</b> ("$10B debt + $10B equity", plus vendor financing "in place") is the reference point for project-finance appetite. Morningstar calls it "questionable".</li>
         <li><b>Private-credit defaults:</b> 78% of PitchBook LCD respondents expect defaults to rise by 1Q27. Year-end activity is skewed toward secondaries and continuation vehicles.</li>
@@ -536,7 +546,7 @@ document.getElementById('tab-private').innerHTML = `
 document.getElementById('tab-cds').innerHTML = `
   <div class="methodology">
     <div class="mic">ℹ️</div>
-    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX figures are <b>qualitative, directional estimates</b> marked <b>(est.)</b>, inferred from the flat-to-firmer equity open, VIX ~23.5, the +1–2bp move in Treasuries, crude +1%, Friday's cash HY spread (~376bp, +11bp per Dailymarket.report) and the AI-credit narrative into Oracle. They are not live quotes. Single-name Oracle figures come from news reporting and are labeled <b>sourced</b>.</div>
+    <div><b>Methodology note:</b> No DTCC CDS data file was attached to this run. This edition uses <b>publicly available news-based data</b>. Index-level CDX figures are <b>qualitative, directional estimates</b> marked <b>(est.)</b>, inferred from the firmer mid-morning equity tape (S&amp;P +0.6%, VIX 22.5), the +1–2bp move in Treasuries, crude +1%, Friday's cash HY spread (~376bp, +11bp per Dailymarket.report) and the AI-credit narrative into Oracle. They are not live quotes. Single-name Oracle figures come from news reporting and are labeled <b>sourced</b>.</div>
   </div>
   <div class="card">
     <h2><span class="ic"></span>Index CDS — Directional Estimates <span class="badge est">EST.</span></h2>
@@ -544,7 +554,7 @@ document.getElementById('tab-cds').innerHTML = `
       <tr><th>Index</th><th>Fri close (est.)</th><th>Mon AM (est.)</th><th>Direction / rationale</th></tr>
       <tr><td class="name">CDX.NA.IG (5Y)</td><td>~74–78bp (est.)</td><td>~74–78bp (est.)</td><td>Unchanged to marginally wider. Hedging demand ahead of Oracle offsets the small equity bid.</td></tr>
       <tr><td class="name">CDX.NA.HY (5Y)</td><td>~380–400bp (est.)</td><td>~380–400bp (est.)</td><td>Flat. Energy HY gets a small lift from crude +1%; tech and AI-infrastructure HY are cautious.</td></tr>
-      <tr><td class="name">Tech / AI-infra basket</td><td>Sticky / wide (est.)</td><td class="down">Bid for protection (est.)</td><td>Event risk from the Oracle print and the Anthropic lockup. ORCL is the bellwether.</td></tr>
+      <tr><td class="name">Tech / AI-infra basket</td><td>Sticky / wide (est.)</td><td class="down">Bid for protection (est.)</td><td>Event risk from the Oracle print and the Anthropic lock-up step. ORCL is the bellwether.</td></tr>
       <tr><td class="name">US bank / broker CDS</td><td>Slightly wider (est.)</td><td>Flat (est.)</td><td>Waller's focus on bank AI exposure keeps these hedges in demand.</td></tr>
       <tr><td class="name">Energy HY names</td><td>Wider (est.)</td><td class="up">Slightly tighter (est.)</td><td>Partial crude rebound; Diamondback's $1.5B term loan shows IG energy funding is open.</td></tr>
       <tr><td class="name">Airline credit</td><td>Tighter (est.)</td><td>Flat (est.)</td><td>Fuel relief holds, but the Gulf headlines cap further tightening.</td></tr>
@@ -583,11 +593,12 @@ document.getElementById('tab-outlook').innerHTML = `
       <tr><th>When</th><th>Event</th><th>Why it matters</th></tr>
       <tr><td>Mon Dec 14 (today)</td><td class="name">White House Cook hearing</td><td>Fed-independence premium; possible litigation</td></tr>
       <tr><td>Mon Dec 14 (AMC)</td><td class="name">Oracle FQ2 FY27</td><td>Direction for AI credit: FCF, capex, OpenAI exposure, funding</td></tr>
-      <tr><td>Tue Dec 15</td><td class="name">Anthropic lockup · PPI · Empire State</td><td>~300M shares unlock; PPI −0.1% m/m expected</td></tr>
+      <tr><td>Tue Dec 15</td><td class="name">Anthropic lock-up step 2 · PPI · Empire State</td><td>Up to ~303M ANT shares become eligible (a ceiling, not forced supply); PPI −0.1% m/m expected</td></tr>
       <tr><td>Tue Dec 15</td><td class="name">Trump–Xi dinner (G20 Miami)</td><td>Tariff-truce expiry next month</td></tr>
       <tr><td>Wed Dec 16</td><td class="name">Retail sales · Lennar</td><td>Consumer and housing under a 4.25% funds rate</td></tr>
       <tr><td>Thu Dec 17</td><td class="name">Micron · Nike · Lutnick testimony</td><td>AI memory demand; chip export controls</td></tr>
       <tr><td>Fri Dec 18</td><td class="name">BOJ · quad witching</td><td>Hike to 1.5% expected; year-end gamma unwind</td></tr>
+      <tr><td>Mon Dec 21</td><td class="name">Anthropic joins Nasdaq-100</td><td>Replaces CoreWeave; passive demand offsets lock-up supply</td></tr>
       <tr><td>Ongoing</td><td class="name">Iran / Kuwait / Hormuz</td><td>Trump "go offensive" rhetoric; Iran attacks now hitting Gulf host states</td></tr>
     </table>
   </div>
@@ -605,7 +616,7 @@ document.getElementById('tab-outlook').innerHTML = `
       <ul>
         <li>The Gulf conflict now reaches Kuwait, Oman, Saudi Arabia and Fujairah. A US "offensive" would reprice crude from $85 quickly.</li>
         <li>No Fed put, the flattest 2s10s in two years, and the BOJ on Friday leave no policy cushion for an AI-credit accident.</li>
-        <li>Supply overhang (the Anthropic lockup) plus quad witching in thin December liquidity, with the S&amp;P ~0.6% above a correction.</li>
+        <li>Supply overhang (Anthropic's staggered lock-up releases, ~1.6B shares through Feb 2) plus quad witching in thin December liquidity, with the S&amp;P ~0.6% above a correction.</li>
       </ul>
     </div>
   </div>
@@ -615,7 +626,7 @@ document.getElementById('tab-outlook').innerHTML = `
       <li><b>Size Oracle hedges via credit, not straddles.</b> At a 15–16% implied move, options are expensive. ORCL CDS or HY index protection is the cleaner expression of a bad print, and the upside case (a squeeze) can be expressed with short-dated call spreads.</li>
       <li><b>Own cheap upside crude volatility.</b> Brent +1% after a Kuwait base strike and a confirmed Limah hit is a muted reaction. The skew favours protection against a gap higher, which would also hurt the crowded long-airlines trade.</li>
       <li><b>Rates:</b> stay in the 4.85–5.05% 10Y range; fade front-end rallies; keep flattener exposure light now that 2s10s is at its two-year low.</li>
-      <li><b>AI dispersion:</b> stay long demand-backed suppliers into Micron and underweight leveraged builders. Don't step in front of the Anthropic lockup before Tuesday.</li>
+      <li><b>AI dispersion:</b> stay long demand-backed suppliers into Micron and underweight leveraged builders. Don't step in front of Tuesday's Anthropic lock-up step; the Dec 21 Nasdaq-100 inclusion is the potential support.</li>
       <li><b>Pharma:</b> BMY's miss is idiosyncratic. Watch whether the milvexian read-across weighs on JNJ and the factor-XI peers.</li>
     </ul>
   </div>
